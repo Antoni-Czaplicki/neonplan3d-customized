@@ -708,7 +708,7 @@ export class FloorplanViewer {
   private spinSpeeds = new Map<string, number>();
   private spinMat: MeshBasicMaterial | null = null;
   /** Live parts of pack items (3.4): a model per item and group (slot + kind) at its pivot, moved to its value. */
-  private packLive = new Map<string, { group: Group; inner: Group; mesh: Mesh; edges: LineSegments | null; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; rest: number; floorId: string; y: number; sig: string; target: number; value: number }>();
+  private packLive = new Map<string, { group: Group; inner: Group; mesh: Mesh; edges: LineSegments | null; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; floorId: string; y: number; sig: string; target: number; value: number }>();
   private liveValues = new Map<string, number>();
   private liveLast = 0;
   private fanLast = 0;
@@ -5828,7 +5828,7 @@ export class FloorplanViewer {
             group.position.set(f.x, base, f.z);
             group.rotation.y = -(f.rotation * DEG);
             if (f.mirror) group.scale.x = -1;
-            live = { group, inner, mesh, edges, mat, bind: made.bind, depth: made.depth, rest: made.rest, floorId: fv.floor.id, y: base + made.pivot[1], sig, target: NaN, value: NaN };
+            live = { group, inner, mesh, edges, mat, bind: made.bind, depth: made.depth, height: made.height, rest: made.rest, floorId: fv.floor.id, y: base + made.pivot[1], sig, target: NaN, value: NaN };
             this.packLive.set(id, live);
             this.poseLive(live, 0);
           }
@@ -5848,12 +5848,13 @@ export class FloorplanViewer {
   }
 
   /** A live part at its value: turned open, slid out, filled, tinted. */
-  private poseLive(l: { inner: Group; mesh: Mesh; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; rest: number; value: number }, now: number): void {
+  private poseLive(l: { inner: Group; mesh: Mesh; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; value: number }, now: number): void {
     const b = l.bind;
     // no entity linked: the part as the item was drawn before (closed, full, in its own colour)
     if (Number.isNaN(l.value)) {
       l.mesh.rotation.set(0, 0, 0);
       l.mesh.position.z = 0;
+      l.mesh.position.y = 0;
       l.mesh.scale.y = 1;
       l.mat?.color.setHex(l.rest);
       return;
@@ -5874,6 +5875,10 @@ export class FloorplanViewer {
         break;
       case "level":
         l.mesh.scale.y = Math.max(0.02, Math.min(1, v));
+        break;
+      case "lift":
+        // fork: the part rises with the position (a standing desk's top with its cover), by a share of the height
+        l.mesh.position.y = Math.max(0, Math.min(1, v)) * (b.amount ?? 0.5) * l.height;
         break;
       case "blink": {
         // fine: green; off: a dim grey; a fault: red, pulsing

@@ -1,16 +1,17 @@
 /**
  * Live parts of pack items (pack format 3.4): a part tied to a slot of its item moves or lights with the slot's
  * entity – a door opens with its contact, a drawer slides out, a drum turns, a tank fills with its level, a status
- * light shows ok / off / a fault, a part glows while on. The placed item links each slot to an entity
+ * light shows ok / off / a fault, a part glows while on, a part rises with a position ("lift", fork: a standing desk
+ * follows its cover). The placed item links each slot to an entity
  * (`Furniture.binds`); an item with a single slot takes the item's own entity when none is set. Pure logic here
  * (which parts, which value); the viewer draws and moves them.
  */
 import type { HassEntity } from "./types.ts";
 
-export type BindKind = "open" | "slide" | "spin" | "level" | "blink" | "glow";
-export const BIND_KINDS: readonly BindKind[] = ["open", "slide", "spin", "level", "blink", "glow"];
+export type BindKind = "open" | "slide" | "spin" | "level" | "blink" | "glow" | "lift";
+export const BIND_KINDS: readonly BindKind[] = ["open", "slide", "spin", "level", "blink", "glow", "lift"];
 
-/** A part's tie to its item's slot: what it does and how far (degrees for "open", a share of the depth for "slide"). */
+/** A part's tie to its item's slot: what it does and how far (degrees for "open", a share of the depth for "slide", a share of the height for "lift"). */
 export interface PartBind {
   slot: string;
   kind: BindKind;
@@ -76,7 +77,7 @@ export function bindValue(kind: BindKind, st: HassEntity | undefined): number {
     const n = Number(state);
     return Number.isFinite(n) && state !== "" ? (n > 0 ? 1 : 0) : 0;
   }
-  if (kind === "level") return percent(st) ?? (ON.test(state) ? 1 : 0);
+  if (kind === "level" || kind === "lift") return percent(st) ?? (ON.test(state) ? 1 : 0);
   const p = st.entity_id.startsWith("cover.") || st.entity_id.startsWith("fan.") || st.entity_id.startsWith("valve.") ? percent(st) : null;
   if (p !== null && state !== "closed" && state !== "off") return Math.max(p, kind === "spin" ? 0.3 : 0);
   if (BAD.test(state)) return 0;

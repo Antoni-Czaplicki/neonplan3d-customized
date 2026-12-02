@@ -12,6 +12,10 @@ If you want NeonPlan 3D for your own home, install the original and buy the add-
 | **Built-in pack `fork.unlocked`**: switches on the Pro features whose code is in this repository. It is added when the packs load, is not part of a backup, and comes back after a restart if removed. | `packs.py` (`builtin_pack`, `with_builtin`), `storage.py`, `websocket.py` |
 | **Installs from the branch**: HACS takes `custom_components/neonplan3d` from the repository, no release zip. | `hacs.json` |
 
+| **Live parts that rise (`"kind": "lift"`)**: a pack part bound to a slot rises with its entity's position by `amount` (a share of the item's height) – a standing desk's top follows its cover. | `frontend/src/live-parts.ts`, `frontend/src/viewer/viewer3d.ts`, `packs.py` |
+
+The packs of this flat live in [`packs/`](packs/) (no entities, no floor plan – only furniture shapes).
+
 Not unlocked: features whose living part is a module the shop delivers (`frames`), and the furniture that comes
 inside bought packs. Neither is in the repository.
 

@@ -1,0 +1,177 @@
+{
+  "format": "fp3dpack",
+  "version": 1,
+  "id": "antek.flat",
+  "name": "Antek's flat",
+  "publisher": "Antek",
+  "release": 1,
+  "description": "Furniture of one flat. The standing desk rises with its cover entity.",
+  "items": [
+    {
+      "id": "standing_desk",
+      "name": {
+        "en": "Standing desk",
+        "de": "Stehschreibtisch",
+        "pl": "Biurko z regulacją"
+      },
+      "size": [
+        1.6,
+        0.75,
+        0.71
+      ],
+      "surface": true,
+      "room": [
+        "office",
+        "bedroom"
+      ],
+      "tags": [
+        "desk",
+        "standing desk",
+        "flexispot",
+        "biurko"
+      ],
+      "slots": [
+        {
+          "id": "height",
+          "name": {
+            "en": "Height (cover)",
+            "de": "Höhe (Cover)",
+            "pl": "Wysokość (cover)"
+          },
+          "domains": [
+            "cover"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "shape": "box",
+          "x": -0.39,
+          "z": 0,
+          "w": 0.044,
+          "d": 0.93,
+          "y": 0,
+          "h": 0.042,
+          "color": "white"
+        },
+        {
+          "shape": "box",
+          "x": -0.39,
+          "z": 0,
+          "w": 0.05,
+          "d": 0.107,
+          "y": 0.042,
+          "h": 0.8,
+          "color": "white",
+          "edges": "faint"
+        },
+        {
+          "shape": "box",
+          "x": -0.39,
+          "z": 0,
+          "w": 0.036,
+          "d": 0.08,
+          "y": 0.05,
+          "h": 0.915,
+          "color": "white",
+          "bind": {
+            "slot": "height",
+            "kind": "lift",
+            "amount": 0.704
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.39,
+          "z": 0,
+          "w": 0.044,
+          "d": 0.93,
+          "y": 0,
+          "h": 0.042,
+          "color": "white"
+        },
+        {
+          "shape": "box",
+          "x": 0.39,
+          "z": 0,
+          "w": 0.05,
+          "d": 0.107,
+          "y": 0.042,
+          "h": 0.8,
+          "color": "white",
+          "edges": "faint"
+        },
+        {
+          "shape": "box",
+          "x": 0.39,
+          "z": 0,
+          "w": 0.036,
+          "d": 0.08,
+          "y": 0.05,
+          "h": 0.915,
+          "color": "white",
+          "bind": {
+            "slot": "height",
+            "kind": "lift",
+            "amount": 0.704
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0,
+          "z": 0,
+          "w": 0.74,
+          "d": 0.08,
+          "y": 0.915,
+          "h": 0.05,
+          "color": "white",
+          "bind": {
+            "slot": "height",
+            "kind": "lift",
+            "amount": 0.704
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.36,
+          "z": 0.46,
+          "w": 0.07,
+          "d": 0.04,
+          "y": 0.925,
+          "h": 0.04,
+          "color": "dark",
+          "bind": {
+            "slot": "height",
+            "kind": "lift",
+            "amount": 0.704
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0,
+          "z": 0,
+          "w": 1,
+          "d": 1,
+          "y": 0.965,
+          "h": 0.035,
+          "color": "white",
+          "edges": true,
+          "bind": {
+            "slot": "height",
+            "kind": "lift",
+            "amount": 0.704
+          }
+        }
+      ],
+      "symbol": [
+        {
+          "shape": "rect",
+          "x": 0,
+          "z": 0,
+          "w": 1,
+          "d": 1
+        }
+      ]
+    }
+  ]
+}

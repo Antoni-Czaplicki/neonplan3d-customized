@@ -13,6 +13,9 @@ test("live parts: a door opens with its contact, a cover with its position, a ta
   assert.equal(bindValue("open", st("binary_sensor.door", "off")), 0);
   assert.equal(bindValue("open", st("cover.flap", "open", { current_position: 40 })), 0.4);
   assert.equal(bindValue("level", st("sensor.print_progress", "37", { unit_of_measurement: "%" })), 0.37);
+  // fork: a standing desk rises with its cover's position, also while the cover calls itself closed at the bottom
+  assert.equal(bindValue("lift", st("cover.desk", "open", { current_position: 19 })), 0.19);
+  assert.equal(bindValue("lift", st("cover.desk", "closed", { current_position: 0 })), 0);
   assert.equal(bindValue("level", st("sensor.fill", "0.8")), 0.8);
   assert.equal(bindValue("spin", st("sensor.fan_power", "120", { unit_of_measurement: "W" })), 1);
   assert.equal(bindValue("open", undefined), 0);

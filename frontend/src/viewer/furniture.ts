@@ -2209,7 +2209,7 @@ export function pushPackLamp(buf: GeoBuffer, item: PackItem, f: Pick<Furniture, 
  * drawn white: the viewer tints them. Null when the item has no such parts. A placed item's finish colours its doors
  * and fronts like the rest of it; their edges go to `lines`.
  */
-export function pushPackLive(buf: GeoBuffer, item: PackItem, w: number, d: number, h: number, key: string, placed: Pick<Furniture, "finish"> = {}, lines: LineBuffer = new LineBuffer()): { pivot: [number, number, number]; bind: PartBind; depth: number; rest: number } | null {
+export function pushPackLive(buf: GeoBuffer, item: PackItem, w: number, d: number, h: number, key: string, placed: Pick<Furniture, "finish"> = {}, lines: LineBuffer = new LineBuffer()): { pivot: [number, number, number]; bind: PartBind; depth: number; height: number; rest: number } | null {
   const W = Math.max(MIN_SIZE, w);
   const D = Math.max(MIN_SIZE, d);
   const H = Math.max(0.005, h);
@@ -2241,7 +2241,7 @@ export function pushPackLive(buf: GeoBuffer, item: PackItem, w: number, d: numbe
     finish = before;
   }
   // its own colour: what a status light or a glowing part shows while no entity is linked
-  return { pivot, bind, depth: D, rest: packColor(parts[0].color, false) ?? 0xffffff };
+  return { pivot, bind, depth: D, height: H, rest: packColor(parts[0].color, false) ?? 0xffffff };
 }
 
 /**
