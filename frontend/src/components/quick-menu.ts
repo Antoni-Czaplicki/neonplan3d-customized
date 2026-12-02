@@ -3,8 +3,10 @@
 
 import { css, html, LitElement, nothing } from "lit";
 import { type CarState, coverCall, coverTiltButtons, entityName, isUnavailable, kindOf, slatTilt } from "../devices.ts";
+import { deskHeight, deskLinks, type DeskLinks } from "../desk.ts";
 import { hasFeature } from "../features.ts";
-import { translate, type I18nKey } from "../i18n.ts";
+import { formatNumber, translate, type I18nKey } from "../i18n.ts";
+import { lucide } from "../lucide.ts";
 import { openMoreInfo, stateText } from "../markers.ts";
 import { tokens } from "../styles.ts";
 import type { HassEntity, HomeAssistant } from "../types.ts";
@@ -167,7 +169,57 @@ export class Fp3dQuickMenu extends LitElement {
         : nothing}`;
   }
 
+  /**
+   * fork: a standing desk – its height in centimetres in the middle (the circle fills as the desk rises), up, down and
+   * stop around it, the memorised positions (sit, stand, presets) as buttons and a slider over the desk's own range.
+   */
+  private renderDesk(st: HassEntity, desk: DeskLinks) {
+    const moving = st.state === "opening" || st.state === "closing";
+    const h = deskHeight(this.hass, desk);
+    const pos = typeof st.attributes.current_position === "number" ? (st.attributes.current_position as number) : null;
+    const share = h?.share ?? (pos !== null ? pos / 100 : 0);
+    const press = (entity: string) => this.ask() && void this.hass.callService("button", "press", { entity_id: entity });
+    const at = (x: number, y: number, item: ReturnType<typeof html>) => html`<div class="qm-at" style="left:${x}%;top:${y}%">${item}</div>`;
+    const slot = (icon: "arrow-up" | "arrow-down" | "square", aria: string, action: () => void, active = false) =>
+      html`<button class="qm-swatch qm-slot ${active ? "qm-slot-on" : ""}" aria-label=${aria} @click=${action}>${lucide(icon, 16)}</button>`;
+    const set = desk.setHeight && h && h.min !== null && h.max !== null ? desk.setHeight : null;
+    return html`<div class="qm-ring qm-ring-desk">
+        ${at(50, 12, slot("arrow-up", this.t("cover_open"), () => this.ask() && this.cover(st, "open"), st.state === "opening"))}
+        ${at(50, 88, slot("arrow-down", this.t("cover_close"), () => this.ask() && this.cover(st, "close"), st.state === "closing"))}
+        ${at(88, 50, slot("square", this.t("cover_stop"), () => this.cover(st, "stop"), moving))}
+        <button class="qm-power qm-desk" style="--h:${Math.round(share * 100)}%" aria-label=${this.t("cover_stop")} @click=${() => moving && this.cover(st, "stop")}>
+          <b>${h ? formatNumber(this.hass, h.value, 1) : pos !== null ? `${pos} %` : stateText(this.hass, st)}</b>
+          ${h ? html`<small>${h.unit}</small>` : nothing}
+        </button>
+      </div>
+      ${desk.presets.length
+        ? html`<div class="qm-desk-presets">
+            ${desk.presets.map(
+              (p) =>
+                html`<button class="qm-desk-preset" aria-label=${p.label} @click=${() => press(p.entity)}>
+                  ${lucide(p.kind === "sit" ? "armchair" : p.kind === "stand" ? "person-standing" : "bookmark", 16)}<span>${p.label}</span>
+                </button>`,
+            )}
+          </div>`
+        : nothing}
+      ${set && h
+        ? html`<input
+              class="qm-slider"
+              type="range"
+              min=${h.min!}
+              max=${h.max!}
+              step=${h.step}
+              .value=${String(h.value)}
+              aria-label=${this.t("position")}
+              @change=${(e: Event) => void this.hass.callService("number", "set_value", { entity_id: set, value: Number((e.target as HTMLInputElement).value) })}
+            />
+            <div class="qm-desk-range"><span>${formatNumber(this.hass, h.min!, 1)}</span><span>${formatNumber(this.hass, h.max!, 1)} ${h.unit}</span></div>`
+        : nothing}`;
+  }
+
   private renderCover(st: HassEntity) {
+    const desk = deskLinks(this.hass, this.entity);
+    if (desk) return this.renderDesk(st, desk);
     const pos = typeof st.attributes.current_position === "number" ? (st.attributes.current_position as number) : null;
     const moving = st.state === "opening" || st.state === "closing";
     const setPos = coverPositionable(st);
@@ -531,6 +583,60 @@ export class Fp3dQuickMenu extends LitElement {
         color: var(--fp3d-accent-text);
         border-color: transparent;
         box-shadow: 0 0 14px rgba(55, 224, 255, 0.45);
+      }
+      /* fork: the desk – the circle fills from below as the desk rises; the memorised positions as a row of pills */
+      .qm-ring-desk {
+        height: 172px;
+      }
+      .qm-desk {
+        background: linear-gradient(to top, color-mix(in srgb, var(--fp3d-accent) 55%, transparent) var(--h), var(--fp3d-bg2, #16223a) var(--h));
+        box-shadow: inset 0 0 0 2px var(--fp3d-line), 0 0 22px rgba(55, 224, 255, 0.25);
+        color: var(--fp3d-text);
+        gap: 0;
+        align-content: center;
+      }
+      .qm-desk b {
+        font-size: 21px;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+      }
+      .qm-desk small {
+        color: var(--fp3d-text);
+        opacity: 0.8;
+      }
+      .qm-desk-presets {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin: 2px 0 8px;
+      }
+      .qm-desk-preset {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-width: 0;
+        height: 34px;
+        padding: 0 8px;
+        border: 1px solid var(--fp3d-line);
+        border-radius: 16px;
+        background: var(--fp3d-bg2, #16223a);
+        color: var(--fp3d-text);
+        font: 600 12.5px var(--fp3d-title-font);
+        cursor: pointer;
+      }
+      .qm-desk-preset:active {
+        transform: scale(0.94);
+        background: var(--fp3d-accent);
+        color: var(--fp3d-accent-text);
+      }
+      .qm-desk-range {
+        display: flex;
+        justify-content: space-between;
+        margin: -2px 2px 4px;
+        font-size: 11px;
+        color: var(--fp3d-muted);
+        font-variant-numeric: tabular-nums;
       }
       /* the blind: its closed part covers the circle from the top, the open part glows like daylight */
       .qm-blind.qm-on {
