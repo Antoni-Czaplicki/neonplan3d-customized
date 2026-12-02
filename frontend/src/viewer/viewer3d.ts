@@ -711,6 +711,8 @@ export class FloorplanViewer {
   private packLive = new Map<string, { group: Group; inner: Group; mesh: Mesh; edges: LineSegments | null; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; floorId: string; y: number; sig: string; target: number; value: number; pivotY: number; ride: string | null; tint: number | null }>();
   // fork: the colour glowing live parts take from their light (by "<furniture id>|<group key>")
   private liveTints = new Map<string, number>();
+  // fork: the entity behind each live group: a tap on a lamp's second shade means that shade's light
+  private liveEntities = new Map<string, string>();
   private liveValues = new Map<string, number>();
   private liveLast = 0;
   private fanLast = 0;
@@ -5054,7 +5056,8 @@ export class FloorplanViewer {
       const tri = hit.faceIndex;
       const liveId = liveOf.get(hit.object as Mesh);
       if (liveId) {
-        const entity = this.pickFurniture.get(liveId);
+        // the part's own entity (a lamp's second shade), else the item's
+        const entity = this.liveEntities.get(liveId) ?? this.pickFurniture.get(liveId.split("|")[0]);
         if (entity && devices) return { entity };
         continue;
       }
@@ -5202,7 +5205,7 @@ export class FloorplanViewer {
   /** fork: the live parts' meshes on the given floors, each with its item's id. */
   private liveMeshes(floors: readonly FloorView[]): Map<Mesh, string> {
     const out = new Map<Mesh, string>();
-    for (const [key, l] of this.packLive) if (l.group.visible && floors.some((f) => f.floor.id === l.floorId)) out.set(l.mesh, key.split("|")[0]);
+    for (const [key, l] of this.packLive) if (l.group.visible && floors.some((f) => f.floor.id === l.floorId)) out.set(l.mesh, key);
     return out;
   }
 
@@ -5794,6 +5797,8 @@ export class FloorplanViewer {
     const values = new Map<string, number>();
     const tints = new Map<string, number>();
     this.liveTints = tints;
+    const ents = new Map<string, string>();
+    this.liveEntities = ents;
     for (const fv of this.floors) {
       for (const f of fv.floor.furniture) {
         const item = packItem(f.type);
@@ -5801,6 +5806,7 @@ export class FloorplanViewer {
         for (const [key, g] of liveGroups(item.parts)) {
           const ent = slotEntity(f.binds, g.bind.slot, item.slots?.length ?? 0, own(f.id), item.slots?.find((sl) => sl.id === g.bind.slot)?.domains);
           values.set(`${f.id}|${key}`, ent ? bindValue(g.bind.kind, states[ent]) : NaN);
+          if (ent && g.bind.kind !== "ride") ents.set(`${f.id}|${key}`, ent);
           const tint = ent && g.bind.kind === "glow" ? bindTint(states[ent]) : null;
           if (tint !== null) tints.set(`${f.id}|${key}`, tint);
         }

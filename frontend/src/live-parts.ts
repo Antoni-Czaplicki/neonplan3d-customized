@@ -94,6 +94,8 @@ export function bindValue(kind: BindKind, st: HassEntity | undefined): number {
     return Number.isFinite(n) && state !== "" ? (n > 0 ? 1 : 0) : 0;
   }
   if (kind === "level" || kind === "lift") return percent(st) ?? (ON.test(state) ? 1 : 0);
+  // fork: a glowing part follows its light's brightness (a dimmed lamp glows dimmer), never quite dark while on
+  if (kind === "glow" && st.entity_id.startsWith("light.") && state === "on" && typeof st.attributes?.brightness === "number") return Math.max(0.12, Math.min(1, st.attributes.brightness / 255));
   const p = st.entity_id.startsWith("cover.") || st.entity_id.startsWith("fan.") || st.entity_id.startsWith("valve.") ? percent(st) : null;
   if (p !== null && state !== "closed" && state !== "off") return Math.max(p, kind === "spin" ? 0.3 : 0);
   if (BAD.test(state)) return 0;

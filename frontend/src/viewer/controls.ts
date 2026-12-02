@@ -121,7 +121,15 @@ export class OrbitControls {
       this.guestListeners.push([target, type, fn as EventListener]);
     };
     // what is used with a pointer of its own: a field, a slider, a list that scrolls
-    const ownUse = (target: EventTarget | null): boolean => {
+    const ownUse = (target: EventTarget | null, e?: Event): boolean => {
+      // fork: a slider inside the quick menu sits in that element's shadow tree – at the host the event's target is
+      // the menu itself, so the slider was not seen and dragging it turned the house. Look along the event's own path,
+      // and leave the whole menu to itself.
+      for (const n of e?.composedPath() ?? []) {
+        if (n === host) break;
+        const tag = (n as HTMLElement).tagName;
+        if (tag && /^(INPUT|SELECT|TEXTAREA|FP3D-QUICK-MENU)$/.test(tag)) return true;
+      }
       for (let n = target as HTMLElement | null; n && n !== host; n = n.parentElement) {
         if (/^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName)) return true;
         if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true;
@@ -130,14 +138,14 @@ export class OrbitControls {
     };
     add(host, "pointerdown", (e) => {
       if ((e.pointerType !== "touch" && e.pointerType !== "mouse") || e.target === this.el || this.grabbing || this.swiping) return;
-      if (ownUse(e.target)) return;
+      if (ownUse(e.target, e)) return;
       this.guests.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, type: e.pointerType, button: e.button });
       this.joinGuests();
     });
     // the wheel over a pin, a name or a glass card zooms the house: it never reached the picture, so zooming stopped
     // wherever the pointer happened to rest (#1271)
     add(host, "wheel", ((e: WheelEvent) => {
-      if (e.target === this.el || this.grabbing || this.swiping || ownUse(e.target)) return;
+      if (e.target === this.el || this.grabbing || this.swiping || ownUse(e.target, e)) return;
       this.onWheel(e);
     }) as unknown as (e: PointerEvent) => void);
     add(window, "pointermove", (e) => {
