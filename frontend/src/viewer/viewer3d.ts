@@ -796,6 +796,8 @@ export class FloorplanViewer {
   private skyDisc = new Mesh(new CircleGeometry(1, 28), new MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }));
   private weatherBox = { x0: -10, x1: 10, z0: -10, z1: 10, y0: 0, y1: 8 };
   private weatherTimer: ReturnType<typeof setTimeout> | undefined;
+  // fork: frames for live parts on their way (a desk rising) when nothing else keeps the view drawing
+  private liveTimer: ReturnType<typeof setTimeout> | undefined;
   /** Fun pack "Winter & Christmas": how much snow lies on the roof (0 … 1), and its material. */
   private roofSnow = 0;
   private snowMat: MeshBasicMaterial | null = null;
@@ -2649,6 +2651,7 @@ export class FloorplanViewer {
     clearTimeout(this.fanTimer);
     clearTimeout(this.orbitTimer);
     clearTimeout(this.weatherTimer);
+    clearTimeout(this.liveTimer);
     for (const o of [this.rain, this.snow, this.skyDisc]) {
       o.geometry.dispose();
       (o.material as Material).dispose();
@@ -5041,9 +5044,18 @@ export class FloorplanViewer {
     const floors = this.activeFloors();
     const meshes = floors.flatMap((f) => [f.lampMesh, f.coneMesh, f.framesMesh, f.glassMesh, f.blindsMesh, f.fridgeMesh, f.wallMesh, f.floorMesh].filter((m) => m.visible));
     const inRange = (list: { id: string; start: number; end: number }[], tri: number) => list.find((r) => tri >= r.start && tri < r.end)?.id;
+    // fork: live parts (a desk's rising top, a door) are meshes of their own; a tap on one means its item
+    const liveOf = this.liveMeshes(floors);
+    meshes.push(...liveOf.keys());
     for (const hit of ray.intersectObjects(meshes, false)) {
       if (hit.faceIndex == null) continue;
       const tri = hit.faceIndex;
+      const liveId = liveOf.get(hit.object as Mesh);
+      if (liveId) {
+        const entity = this.pickFurniture.get(liveId);
+        if (entity && devices) return { entity };
+        continue;
+      }
       const fv = floors.find((f) => f.group === hit.object.parent)!;
       if (hit.object === fv.fridgeMesh) {
         // a fence gate opens with its entity; fridge doors and awnings belong to their item behind
@@ -5185,11 +5197,19 @@ export class FloorplanViewer {
   }
 
   /** Furniture item (or lamp) under a screen point, with the floor it is on. */
+  /** fork: the live parts' meshes on the given floors, each with its item's id. */
+  private liveMeshes(floors: readonly FloorView[]): Map<Mesh, string> {
+    const out = new Map<Mesh, string>();
+    for (const [key, l] of this.packLive) if (l.group.visible && floors.some((f) => f.floor.id === l.floorId)) out.set(l.mesh, key.split("|")[0]);
+    return out;
+  }
+
   private furnitureAt(x: number, y: number): { fv: FloorView; id: string; y: number } | null {
     const ray = this.rayAt(x, y);
     const floors = this.activeFloors();
     // a TV's screen and its picture, a smart fridge's doors are meshes of their own: they belong to the item too
-    const extra = (f: FloorView) => [f.screenMesh, f.fridgeMesh, ...[...f.screenPics.values()].map((p) => p.mesh)];
+    // (fork: live parts as well)
+    const extra = (f: FloorView) => [f.screenMesh, f.fridgeMesh, ...[...f.screenPics.values()].map((p) => p.mesh), ...[...this.packLive.values()].filter((l) => l.floorId === f.floor.id).map((l) => l.mesh)];
     const meshes = floors.flatMap((f) => [f.lampMesh, f.wallMesh, ...extra(f)].filter((m) => m.visible));
     for (const hit of ray.intersectObjects(meshes, false)) {
       if (hit.faceIndex == null) continue;
@@ -6305,6 +6325,14 @@ export class FloorplanViewer {
         this.weatherTimer = undefined;
         this.invalidate();
       }, 33);
+    }
+    if (!moving && liveMoving && !this.liveTimer) {
+      // fork: live parts on their way (a door swinging, a desk rising) draw on their own – without this they only
+      // moved while something else (the camera, the energy flow) happened to keep the frames coming
+      this.liveTimer = setTimeout(() => {
+        this.liveTimer = undefined;
+        this.invalidate();
+      }, this.lowQuality ? 66 : 33);
     }
     const flowing = this.flowActive || this.solarActive || this.soundActive || this.poolActive;
     if (this.lowQuality) {
