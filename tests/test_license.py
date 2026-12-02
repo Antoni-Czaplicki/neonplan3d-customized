@@ -142,7 +142,7 @@ async def test_activate_install_and_update(hass: HomeAssistant, hass_ws_client, 
     result = await client.receive_json()
     assert result["success"], result
     assert result["result"]["licensee"] == "Anna" and result["result"]["release"] == 1
-    assert [p["id"] for p in hass.data[DOMAIN].packs] == ["shop.living"]
+    assert [p["id"] for p in hass.data[DOMAIN].packs] == [packs.BUILTIN_PACK_ID, "shop.living"]
 
     # the daily check finds release 2 and installs it; the shop now also announces offers and a code
     aioclient_mock.clear_requests()
@@ -170,7 +170,7 @@ async def test_activate_install_and_update(hass: HomeAssistant, hass_ws_client, 
     # a check from the last 20 hours makes the daily check wait: pretend the last one is old
     hass.data[DOMAIN].license["checked_at"] = 0
     await lic.async_refresh_quietly(hass, hass.data[DOMAIN])
-    assert hass.data[DOMAIN].packs[0]["release"] == 2
+    assert hass.data[DOMAIN].packs[-1]["release"] == 2
     await client.send_json_auto_id({"type": "neonplan3d/license/get"})
     status = (await client.receive_json())["result"]
     assert status["packs"][0]["installed"] == 2 and status["error"] is None
@@ -213,7 +213,7 @@ async def test_activate_install_and_update(hass: HomeAssistant, hass_ws_client, 
     # forgetting the key keeps the packs and drops offers and code
     await client.send_json_auto_id({"type": "neonplan3d/license/remove"})
     status = (await client.receive_json())["result"]
-    assert not status["active"] and len(hass.data[DOMAIN].packs) == 1
+    assert not status["active"] and len(hass.data[DOMAIN].packs) == 2
     assert status["offers"] == [] and status["loyalty"] is None and status["supporter"] is None
     assert status["newsletter"] is None
 

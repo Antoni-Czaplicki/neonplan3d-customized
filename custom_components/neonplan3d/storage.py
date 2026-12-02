@@ -42,7 +42,7 @@ from .const import (
     STORAGE_MINOR_VERSION,
     STORAGE_VERSION,
 )
-from .packs import module_sha
+from .packs import module_sha, with_builtin
 from .schema import BUILDING_SCHEMA, empty_building, image_ids
 
 _LOGGER = logging.getLogger(__name__)
@@ -236,7 +236,8 @@ class FloorplanData:
         if index:
             await self._load_index(index)
         packs = await self._pack_store.async_load()
-        self.packs = list((packs or {}).get("packs", []))
+        # fork: the built-in pack (Pro features of this repository) is always among them
+        self.packs = with_builtin(list((packs or {}).get("packs", [])))
         stored_license = await self._license_store.async_load()
         if stored_license:
             self.license = {**self.license, **stored_license}
@@ -432,7 +433,7 @@ class FloorplanData:
 
     async def async_restore_packs(self, packs: list[dict[str, Any]]) -> None:
         """Replace the packs from a backup."""
-        self.packs = packs
+        self.packs = with_builtin(packs)
         await self._pack_store.async_save({"packs": self.packs})
 
     async def async_restore(self, building: dict[str, Any], packs: list[dict[str, Any]]) -> int:

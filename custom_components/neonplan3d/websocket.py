@@ -32,7 +32,7 @@ from .const import (
 from .diagnostics_report import DiagnosticsError, DiagnosticsReporter
 from .locate.recorder import ws_locate_rec
 from .locate.ws import COMMANDS as LOCATE_COMMANDS
-from .packs import MAX_PACK_SIZE, PackError, module_sha, parts_of, verify_pack
+from .packs import BUILTIN_PACK_ID, MAX_PACK_SIZE, PackError, module_sha, parts_of, verify_pack
 from .schema import BUILDING_SCHEMA, IMAGE_DATA, empty_building
 from .screens import KINDS, screens_of
 from .storage import FloorplanData, PlanData, complete
@@ -622,7 +622,8 @@ def ws_backup_export(hass: HomeAssistant, connection: websocket_api.ActiveConnec
             "building": data.building,
             "main": {k: main.get(k) for k in ("name", "icon", "site")},
             "plans": others,
-            "packs": data.packs,
+            # fork: the built-in pack is part of the integration, not of a backup
+            "packs": [p for p in data.packs if p.get("id") != BUILTIN_PACK_ID],
         },
     )
 
@@ -663,6 +664,8 @@ async def ws_backup_import(
     packs: list[dict[str, Any]] = []
     skipped: list[dict[str, str]] = []
     for entry in msg["packs"]:
+        if entry.get("id") == BUILTIN_PACK_ID:
+            continue
         signature = entry.get("signature")
         source = entry.get("source")
         name = str(entry.get("id") or "?")

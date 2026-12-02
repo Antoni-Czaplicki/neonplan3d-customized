@@ -1,3 +1,7 @@
+> **Personal fork** of [Mastershort/neonplan3d](https://github.com/Mastershort/neonplan3d) (MIT), kept for one flat.
+> It accepts unsigned furniture packs and switches on the Pro features whose code is in the repository – see [FORK.md](FORK.md).
+> If you like NeonPlan 3D, use the original and support its author in [his shop](https://mastershort.de/neonplan3d/).
+
 <div align="center">
 
 # NeonPlan 3D

@@ -33,6 +33,18 @@ PACK_PUBLIC_KEYS: dict[str, str] = {
     # Mastershort Möbel-Studio (signs customers' own furniture on api.mastershort.de; limited, see STUDIO_KEYS)
     "bdac241ae58b": "+oU/fcdvK7sfvpmz/aq63Y1QIymqK5+pKYGrGksrco8=",
 }
+# --- Personal fork -------------------------------------------------------------------------------------------
+# This fork also accepts packs nobody signed ("local" packs): your own furniture, written by hand or by an AI,
+# imports like a bought pack. A local pack is either the bare pack source (the JSON of docs/packs.md) or a
+# {"payload": ...} file without a signature. It is kept with the signature LOCAL_SIGNATURE so backups carry it.
+ALLOW_LOCAL_PACKS = True
+LOCAL_KEY = "local"
+LOCAL_SIGNATURE: dict[str, str] = {"key": LOCAL_KEY, "sig": ""}
+# The fork's built-in pack: it switches on every Pro feature whose code is in this repository (see
+# builtin_pack). Features that live in a module the shop delivers ("frames") are not in the repository.
+BUILTIN_PACK_ID = "fork.unlocked"
+MODULE_ONLY_FEATURES = {"frames"}
+
 # keys that may only sign furniture of their own: "studio.*" packs without Pro features (a leaked studio key
 # cannot unlock anything)
 STUDIO_KEYS = {"bdac241ae58b"}
@@ -266,11 +278,52 @@ def fingerprint(instance_id: str) -> str:
     return hashlib.sha256(f"neonplan3d:{instance_id}".encode()).hexdigest()[:16]
 
 
+def _local_payload(data: Any) -> dict[str, Any] | None:
+    """The payload of a local (unsigned) pack file, None when the file is signed or is no pack at all."""
+    if not ALLOW_LOCAL_PACKS or not isinstance(data, dict):
+        return None
+    if "payload" not in data and data.get("format") == PACK_FORMAT:
+        # the bare pack source, as docs/packs.md describes it
+        return data
+    payload = data.get("payload")
+    signature = data.get("signature")
+    unsigned = signature is None or (isinstance(signature, dict) and signature.get("key") == LOCAL_KEY)
+    if isinstance(payload, dict) and payload.get("format") == PACK_FORMAT and unsigned:
+        return payload
+    return None
+
+
+def builtin_pack() -> dict[str, Any]:
+    """The fork's built-in pack as a stored pack entry: no furniture, every Pro feature of this repository."""
+    payload: dict[str, Any] = {
+        "format": PACK_FORMAT,
+        "version": PACK_VERSION,
+        "id": BUILTIN_PACK_ID,
+        "name": "Pro features (fork)",
+        "publisher": "fork",
+        "licensee": None,
+        "release": 1,
+        "instance": None,
+        "description": "Built into this fork: switches on the Pro features whose code is in the repository.",
+        "features": [f for f in KNOWN_FEATURES if f not in MODULE_ONLY_FEATURES],
+        "items": [],
+    }
+    return {**payload, "source": dict(payload), "signature": dict(LOCAL_SIGNATURE), "imported_at": 0}
+
+
+def with_builtin(packs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The installed packs with the fork's built-in pack first (always the current one, never twice)."""
+    return [builtin_pack()] + [p for p in packs if p.get("id") != BUILTIN_PACK_ID]
+
+
 def parts_of(text: str) -> tuple[dict[str, Any], dict[str, str]]:
     """The payload exactly as signed and the signature of a pack file that verify_pack accepted; both are
     kept with the pack so a backup can carry it and a restore can check it again (the validated payload
     has defaults filled in, so its bytes no longer match the signature)."""
     data = json.loads(text)
+    local = _local_payload(data)
+    if local is not None:
+        return local, dict(LOCAL_SIGNATURE)
     sig = data["signature"]
     return data["payload"], {"key": sig["key"], "sig": sig["sig"]}
 
@@ -327,6 +380,10 @@ def verify_pack(text: str, keys: dict[str, str] | None = None, instance: str | N
         data = json.loads(text)
     except ValueError as err:
         raise PackError("not_a_pack", "not JSON") from err
+    local = _local_payload(data) if keys is PACK_PUBLIC_KEYS else None
+    if local is not None:
+        # fork: a pack nobody signed is yours; only its content is checked
+        return validate_payload(local)
     if (
         not isinstance(data, dict)
         or not isinstance(data.get("payload"), dict)

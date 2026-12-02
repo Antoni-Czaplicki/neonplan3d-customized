@@ -1,7 +1,5 @@
 {
-  "name": "NeonPlan 3D",
+  "name": "NeonPlan 3D (Antek's fork)",
   "homeassistant": "2025.1.0",
-  "render_readme": true,
-  "zip_release": true,
-  "filename": "neonplan3d.zip"
+  "render_readme": true
 }

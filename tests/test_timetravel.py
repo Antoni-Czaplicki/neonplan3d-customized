@@ -216,13 +216,14 @@ def _msg(**over: Any) -> dict[str, Any]:
     }
 
 
-async def test_history_needs_the_pro_add_on(hass: HomeAssistant, hass_ws_client) -> None:
+async def test_history_is_unlocked_by_the_forks_builtin_pack(hass: HomeAssistant, hass_ws_client) -> None:
+    # fork: time travel needs no bought pack; without the recorder it stops there, not at the lock
     await _setup(hass)
     client = await hass_ws_client(hass)
     await client.send_json_auto_id(_msg())
     result = await client.receive_json()
     assert not result["success"]
-    assert result["error"]["code"] == "not_unlocked"
+    assert result["error"]["code"] == "no_recorder"
 
 
 async def test_history_checks_the_window_and_the_recorder(hass: HomeAssistant, hass_ws_client) -> None:

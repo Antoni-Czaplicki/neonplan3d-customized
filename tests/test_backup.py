@@ -84,7 +84,7 @@ async def test_backup_round_trip(hass: HomeAssistant, hass_ws_client, monkeypatc
 
     await client.send_json_auto_id({"type": "neonplan3d/packs/list"})
     listed = (await client.receive_json())["result"]["packs"]
-    assert [p["id"] for p in listed] == ["test.backup"]
+    assert [p["id"] for p in listed] == [packs.BUILTIN_PACK_ID, "test.backup"]
 
     # a broken building is refused before anything changes
     await client.send_json_auto_id({"type": "neonplan3d/backup/import", "building": {"version": 99}, "packs": []})

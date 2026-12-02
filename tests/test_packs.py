@@ -163,13 +163,13 @@ async def test_import_list_and_remove(hass: HomeAssistant, hass_ws_client, monke
 
     await client.send_json_auto_id({"type": "neonplan3d/packs/list"})
     listed = (await client.receive_json())["result"]["packs"]
-    assert [p["id"] for p in listed] == ["test.starter"]
-    assert listed[0]["items"][0]["name"]["de"] == "Würfelsessel"
+    assert [p["id"] for p in listed] == [packs.BUILTIN_PACK_ID, "test.starter"]
+    assert listed[1]["items"][0]["name"]["de"] == "Würfelsessel"
 
     await client.send_json_auto_id({"type": "neonplan3d/packs/remove", "pack_id": "test.starter"})
     assert (await client.receive_json())["success"]
     await client.send_json_auto_id({"type": "neonplan3d/packs/list"})
-    assert (await client.receive_json())["result"]["packs"] == []
+    assert [p["id"] for p in (await client.receive_json())["result"]["packs"]] == [packs.BUILTIN_PACK_ID]
 
 
 async def test_module_code_runs_only_after_an_admin_approved_it(
@@ -194,7 +194,7 @@ async def test_module_code_runs_only_after_an_admin_approved_it(
     v1 = {**module, "module": {"api": 1, "kind": "stage", "code": "export default { api: 1, id: 'v1' };"}}
     res = await call(type="neonplan3d/packs/import", pack=_sign(private, keys, v1))
     assert res["success"] and res["result"]["approval"] is True
-    listed = (await call(type="neonplan3d/packs/list"))["result"]["packs"][0]
+    listed = (await call(type="neonplan3d/packs/list"))["result"]["packs"][-1]
     assert listed["module"]["approved"] is False and "code" not in listed["module"]
     # not approved: its code is not served
     res = await call(type="neonplan3d/modules/code", pack_id="mastershort.window_watch")
@@ -215,7 +215,7 @@ async def test_module_code_runs_only_after_an_admin_approved_it(
     # a new release waits beside the running code
     v2 = {**module, "release": 2, "module": {"api": 1, "kind": "stage", "code": "export default { api: 1, id: 'v2' };"}}
     assert (await call(type="neonplan3d/packs/import", pack=_sign(private, keys, v2)))["result"]["approval"] is True
-    listed = (await call(type="neonplan3d/packs/list"))["result"]["packs"][0]
+    listed = (await call(type="neonplan3d/packs/list"))["result"]["packs"][-1]
     assert listed["module"]["approved"] is True and listed["release"] == 1
     assert listed["pending"]["release"] == 2
     assert (
@@ -226,7 +226,7 @@ async def test_module_code_runs_only_after_an_admin_approved_it(
     assert (await call(type="neonplan3d/modules/approve", pack_id="mastershort.window_watch", sha=pending["sha"]))[
         "success"
     ]
-    listed = (await call(type="neonplan3d/packs/list"))["result"]["packs"][0]
+    listed = (await call(type="neonplan3d/packs/list"))["result"]["packs"][-1]
     assert listed["release"] == 2 and listed["module"]["approved"] is True and "pending" not in listed
     assert (
         "id: 'v2'" in (await call(type="neonplan3d/modules/code", pack_id="mastershort.window_watch"))["result"]["code"]
@@ -352,3 +352,29 @@ def test_a_module_pack_needs_no_furniture_and_its_code_is_served_apart() -> None
     slim = _without_code({**clean, "source": clean})
     assert "code" not in slim["module"] and "code" not in slim["source"]["module"]
     assert slim["module"]["api"] == 1
+
+
+def test_fork_accepts_local_packs_and_brings_the_builtin_pack() -> None:
+    # the bare pack source and an unsigned {"payload": ...} file both import with the default keys
+    for text in (json.dumps(PAYLOAD), json.dumps({"payload": PAYLOAD})):
+        assert packs.verify_pack(text)["id"] == PAYLOAD["id"]
+        source, signature = packs.parts_of(text)
+        assert source == PAYLOAD
+        assert signature == packs.LOCAL_SIGNATURE
+        # as a backup carries it: source plus the local signature
+        assert packs.verify_pack(json.dumps({"payload": source, "signature": signature}))["id"] == PAYLOAD["id"]
+    # broken content is still refused
+    with pytest.raises(packs.PackError) as err:
+        packs.verify_pack(json.dumps({**PAYLOAD, "items": [{"id": "x"}]}))
+    assert err.value.code == "invalid_content"
+    # a signed file with a bad signature does not slip through as a local pack
+    private, keys = _key()
+    changed = json.loads(_sign(private, keys, PAYLOAD))
+    changed["payload"]["name"] = "Mine now"
+    with pytest.raises(packs.PackError):
+        packs.verify_pack(json.dumps(changed))
+    # the built-in pack: once, last, with the Pro features of the repository
+    stored = packs.with_builtin([{"id": "a"}, packs.builtin_pack()])
+    assert [p["id"] for p in stored] == [packs.BUILTIN_PACK_ID, "a"]
+    assert "time_travel" in stored[0]["features"]
+    assert "frames" not in stored[0]["features"]
