@@ -4,8 +4,8 @@
   "id": "antek.flat",
   "name": "Antek's flat",
   "publisher": "Antek",
-  "release": 4,
-  "description": "Furniture of one flat: a standing desk that rises with its cover entity, a tall gaming chair.",
+  "release": 5,
+  "description": "Furniture of one flat: a standing desk that rises with its cover, what stands on it, a tall gaming chair.",
   "items": [
     {
       "id": "standing_desk",
@@ -17,7 +17,7 @@
       "size": [
         1.6,
         0.75,
-        0.71
+        0.635
       ],
       "surface": true,
       "room": [
@@ -47,119 +47,119 @@
         {
           "shape": "box",
           "x": -0.39,
-          "z": 0,
-          "w": 0.044,
-          "d": 0.93,
-          "y": 0,
-          "h": 0.042,
+          "z": 0.0,
+          "w": 0.0438,
+          "d": 0.9333,
+          "y": 0.0,
+          "h": 0.0472,
           "color": "white"
         },
         {
           "shape": "box",
           "x": -0.39,
-          "z": 0,
+          "z": 0.0,
           "w": 0.05,
-          "d": 0.107,
-          "y": 0.042,
-          "h": 0.775,
+          "d": 0.1067,
+          "y": 0.0472,
+          "h": 0.8661,
           "color": "white",
           "edges": "faint"
         },
         {
           "shape": "box",
           "x": -0.39,
-          "z": 0,
-          "w": 0.036,
+          "z": 0.0,
+          "w": 0.0362,
           "d": 0.08,
-          "y": 0.028,
-          "h": 0.831,
+          "y": 0.0315,
+          "h": 0.9291,
           "color": "white",
           "bind": {
             "slot": "height",
             "kind": "lift",
-            "amount": 0.7676
+            "amount": 0.8583
           }
         },
         {
           "shape": "box",
           "x": 0.39,
-          "z": 0,
-          "w": 0.044,
-          "d": 0.93,
-          "y": 0,
-          "h": 0.042,
+          "z": 0.0,
+          "w": 0.0438,
+          "d": 0.9333,
+          "y": 0.0,
+          "h": 0.0472,
           "color": "white"
         },
         {
           "shape": "box",
           "x": 0.39,
-          "z": 0,
+          "z": 0.0,
           "w": 0.05,
-          "d": 0.107,
-          "y": 0.042,
-          "h": 0.775,
+          "d": 0.1067,
+          "y": 0.0472,
+          "h": 0.8661,
           "color": "white",
           "edges": "faint"
         },
         {
           "shape": "box",
           "x": 0.39,
-          "z": 0,
-          "w": 0.036,
+          "z": 0.0,
+          "w": 0.0362,
           "d": 0.08,
-          "y": 0.028,
-          "h": 0.831,
+          "y": 0.0315,
+          "h": 0.9291,
           "color": "white",
           "bind": {
             "slot": "height",
             "kind": "lift",
-            "amount": 0.7676
+            "amount": 0.8583
           }
         },
         {
           "shape": "box",
-          "x": 0,
-          "z": 0,
-          "w": 0.74,
+          "x": 0.0,
+          "z": 0.0,
+          "w": 0.7375,
           "d": 0.08,
-          "y": 0.824,
-          "h": 0.035,
+          "y": 0.9213,
+          "h": 0.0394,
           "color": "white",
           "bind": {
             "slot": "height",
             "kind": "lift",
-            "amount": 0.7676
+            "amount": 0.8583
           }
         },
         {
           "shape": "box",
           "x": 0.36,
           "z": 0.46,
-          "w": 0.07,
+          "w": 0.0687,
           "d": 0.04,
-          "y": 0.826,
-          "h": 0.033,
+          "y": 0.9213,
+          "h": 0.0394,
           "color": "dark",
           "bind": {
             "slot": "height",
             "kind": "lift",
-            "amount": 0.7676
+            "amount": 0.8583
           }
         },
         {
           "shape": "box",
-          "x": 0,
-          "z": 0,
-          "w": 1,
-          "d": 1,
-          "y": 0.859,
-          "h": 0.0352,
+          "x": 0.0,
+          "z": 0.0,
+          "w": 1.0,
+          "d": 1.0,
+          "y": 0.9606,
+          "h": 0.0394,
           "color": "white",
           "edges": true,
           "bind": {
             "slot": "height",
             "kind": "lift",
-            "amount": 0.7676
+            "amount": 0.8583
           }
         }
       ],
@@ -565,6 +565,467 @@
           "z": 0.0786,
           "w": 0.7095,
           "d": 0.8357
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "name": {
+        "en": "Monitor",
+        "de": "Monitor",
+        "pl": "Monitor"
+      },
+      "size": [
+        0.62,
+        0.2,
+        0.46
+      ],
+      "mount": "surface",
+      "room": [
+        "office"
+      ],
+      "tags": [
+        "monitor",
+        "screen",
+        "display",
+        "ekran"
+      ],
+      "slots": [
+        {
+          "id": "screen",
+          "name": {
+            "en": "On (sensor or switch)",
+            "de": "An (Sensor oder Schalter)",
+            "pl": "Włączony (czujnik)"
+          },
+          "domains": [
+            "binary_sensor",
+            "switch",
+            "media_player",
+            "input_boolean"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": -0.1,
+          "w": 0.3871,
+          "d": 0.8,
+          "y": 0.0,
+          "h": 0.0261,
+          "color": "metal",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": -0.3,
+          "w": 0.0806,
+          "d": 0.15,
+          "y": 0.0261,
+          "h": 0.4348,
+          "color": "metal",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": -0.1,
+          "w": 0.9919,
+          "d": 0.15,
+          "y": 0.2174,
+          "h": 0.7717,
+          "color": "dark",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": -0.015,
+          "w": 0.9597,
+          "d": 0.03,
+          "y": 0.25,
+          "h": 0.7174,
+          "color": "#5aa8ff",
+          "bind": {
+            "slot": "screen",
+            "kind": "glow"
+          }
+        }
+      ],
+      "symbol": [
+        {
+          "shape": "rect",
+          "x": 0,
+          "z": -0.1,
+          "w": 0.99,
+          "d": 0.15,
+          "fill": true
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "name": {
+        "en": "Laptop",
+        "de": "Laptop",
+        "pl": "Laptop"
+      },
+      "size": [
+        0.32,
+        0.24,
+        0.23
+      ],
+      "mount": "surface",
+      "room": [
+        "office"
+      ],
+      "tags": [
+        "laptop",
+        "macbook",
+        "notebook"
+      ],
+      "slots": [
+        {
+          "id": "screen",
+          "name": {
+            "en": "Active (sensor)",
+            "de": "Aktiv (Sensor)",
+            "pl": "Aktywny (czujnik)"
+          },
+          "domains": [
+            "binary_sensor",
+            "switch",
+            "input_boolean"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": 0.0208,
+          "w": 0.9688,
+          "d": 0.8958,
+          "y": 0.0,
+          "h": 0.0609,
+          "color": "metal",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": 0.125,
+          "w": 0.8438,
+          "d": 0.4583,
+          "y": 0.0609,
+          "h": 0.0087,
+          "color": "dark",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "loft",
+          "x": 0.0,
+          "z": -0.4083,
+          "w": 0.9688,
+          "d": 0.0333,
+          "y": 0.0609,
+          "h": 0.913,
+          "color": "metal",
+          "tx": 0.0,
+          "tz": -0.4667,
+          "tw": 0.9688,
+          "td": 0.0333,
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "loft",
+          "x": 0.0,
+          "z": -0.3875,
+          "w": 0.9219,
+          "d": 0.0167,
+          "y": 0.0957,
+          "h": 0.8478,
+          "color": "#5aa8ff",
+          "tx": 0.0,
+          "tz": -0.4417,
+          "tw": 0.9219,
+          "td": 0.0167,
+          "bind": {
+            "slot": "screen",
+            "kind": "glow"
+          }
+        }
+      ],
+      "symbol": [
+        {
+          "shape": "rect",
+          "x": 0,
+          "z": 0,
+          "w": 0.97,
+          "d": 0.9
+        }
+      ]
+    },
+    {
+      "id": "desk_lamp",
+      "name": {
+        "en": "Desk lamp with light bar",
+        "de": "Schreibtischlampe",
+        "pl": "Lampka biurkowa"
+      },
+      "size": [
+        0.16,
+        0.46,
+        0.44
+      ],
+      "mount": "surface",
+      "room": [
+        "office",
+        "bedroom"
+      ],
+      "tags": [
+        "lamp",
+        "desk lamp",
+        "xiaomi",
+        "lampka"
+      ],
+      "slots": [
+        {
+          "id": "light",
+          "name": {
+            "en": "Light",
+            "de": "Licht",
+            "pl": "Światło"
+          },
+          "domains": [
+            "light",
+            "switch"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "shape": "cyl",
+          "x": 0.0,
+          "z": -0.3261,
+          "w": 0.9375,
+          "d": 0.3261,
+          "y": 0.0,
+          "h": 0.0409,
+          "color": "white",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": -0.3261,
+          "w": 0.1,
+          "d": 0.0348,
+          "y": 0.0409,
+          "h": 0.9091,
+          "color": "white",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "cyl",
+          "x": 0.0,
+          "z": -0.3261,
+          "w": 0.1875,
+          "d": 0.0652,
+          "y": 0.9205,
+          "h": 0.0682,
+          "color": "white",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": 0.0652,
+          "w": 0.1875,
+          "d": 0.8261,
+          "y": 0.9364,
+          "h": 0.0364,
+          "color": "white",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": 0.0978,
+          "w": 0.15,
+          "d": 0.7174,
+          "y": 0.9182,
+          "h": 0.0182,
+          "color": "#ffe2b0",
+          "bind": {
+            "slot": "light",
+            "kind": "glow"
+          }
+        }
+      ],
+      "symbol": [
+        {
+          "shape": "circle",
+          "x": 0,
+          "z": -0.33,
+          "r": 0.45
+        },
+        {
+          "shape": "line",
+          "x1": 0,
+          "z1": -0.33,
+          "x2": 0,
+          "z2": 0.48
+        }
+      ]
+    },
+    {
+      "id": "rgb_mat",
+      "name": {
+        "en": "Desk mat with lit rim",
+        "de": "Mauspad mit Leuchtrand",
+        "pl": "Podkładka RGB"
+      },
+      "size": [
+        0.8,
+        0.3,
+        0.012
+      ],
+      "mount": "surface",
+      "room": [
+        "office"
+      ],
+      "tags": [
+        "mousepad",
+        "desk mat",
+        "rgb",
+        "podkładka"
+      ],
+      "slots": [
+        {
+          "id": "light",
+          "name": {
+            "en": "Light",
+            "de": "Licht",
+            "pl": "Światło"
+          },
+          "domains": [
+            "light"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": 0.0,
+          "w": 0.97,
+          "d": 0.92,
+          "y": 0.0,
+          "h": 0.3333,
+          "color": "dark",
+          "bind": {
+            "slot": "ride",
+            "kind": "ride"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": -0.48,
+          "w": 1.0,
+          "d": 0.04,
+          "y": 0.0,
+          "h": 0.5833,
+          "color": "#40e0ff",
+          "bind": {
+            "slot": "light",
+            "kind": "glow"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.0,
+          "z": 0.48,
+          "w": 1.0,
+          "d": 0.04,
+          "y": 0.0,
+          "h": 0.5833,
+          "color": "#40e0ff",
+          "bind": {
+            "slot": "light",
+            "kind": "glow"
+          }
+        },
+        {
+          "shape": "box",
+          "x": -0.4925,
+          "z": 0.0,
+          "w": 0.015,
+          "d": 0.92,
+          "y": 0.0,
+          "h": 0.5833,
+          "color": "#40e0ff",
+          "bind": {
+            "slot": "light",
+            "kind": "glow"
+          }
+        },
+        {
+          "shape": "box",
+          "x": 0.4925,
+          "z": 0.0,
+          "w": 0.015,
+          "d": 0.92,
+          "y": 0.0,
+          "h": 0.5833,
+          "color": "#40e0ff",
+          "bind": {
+            "slot": "light",
+            "kind": "glow"
+          }
+        }
+      ],
+      "symbol": [
+        {
+          "shape": "rect",
+          "x": 0,
+          "z": 0,
+          "w": 1,
+          "d": 1
         }
       ]
     }

@@ -9,7 +9,7 @@ import type { HassEntity } from "../types.ts";
 import { AdditiveBlending, CustomBlending, DstColorFactor, OneMinusDstColorFactor, NormalBlending, OneFactor, OneMinusSrcAlphaFactor, RingGeometry, Fog, CircleGeometry, Box3, CanvasTexture, ClampToEdgeWrapping, Color, BackSide, DoubleSide, FrontSide, Group, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, MultiplyBlending, OrthographicCamera, PerspectiveCamera, Points, PointsMaterial, PlaneGeometry, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, TextureLoader, type Texture, Float32BufferAttribute, Uint32BufferAttribute, DynamicDrawUsage, BufferGeometry as Geometry, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Material, BufferGeometry } from "three";
 import type { Building, Floor, Furniture, Room, StartView, Vec2 } from "../model.ts";
 import { markLit, recolorLamps, SHADE_SENTINEL, shadeFactors } from "./lamp-colors.ts";
-import { centroid, GANG_TYPES, labelPoint, gateSpans, outdoorSurface, outdoorTopAt, outdoorZones, pointInPolygon, openingStyle, setTerrain, WALL_LAMP_Y, zonesOf } from "../model.ts";
+import { centroid, furnitureFootprint, GANG_TYPES, labelPoint, gateSpans, outdoorSurface, outdoorTopAt, outdoorZones, pointInPolygon, openingStyle, setTerrain, WALL_LAMP_Y, zonesOf } from "../model.ts";
 import { placeWallPlate } from "../geometry/walls.ts";
 import { buildEarth } from "./earth.ts";
 import { clampIntoRoom } from "../geometry/snap.ts";
@@ -19,7 +19,7 @@ import { OrbitControls, type OrbitView } from "./controls.ts";
 import { makeFoldable, type FoldMasks } from "./fold.ts";
 import { CameraProjections, PROJECTION_LAYER, type ProjectionSurface, type ProjectorPose } from "./projection.ts";
 import { pushPackLive } from "./furniture.ts";
-import { bindValue, hasLiveParts, liveGroups, slotEntity, type PartBind } from "../live-parts.ts";
+import { bindTint, bindValue, hasLiveParts, liftKey, liveGroups, slotEntity, type PartBind } from "../live-parts.ts";
 import { MIN_SIZE, packGlowCentre, packGlowCentres, pushAwning, pushCameraModel, pushPackGlow, pushPackRobot, pushPackLamp, pushPackMotion, pushPackSpin, screenRect, screenPictureSize, pushFridgeDoors, setLightLook, hasFixedColors } from "./furniture.ts";
 import { pushPipeTube, type PipeTube } from "./pipes.ts";
 import { pushGate } from "./outdoor.ts";
@@ -708,7 +708,9 @@ export class FloorplanViewer {
   private spinSpeeds = new Map<string, number>();
   private spinMat: MeshBasicMaterial | null = null;
   /** Live parts of pack items (3.4): a model per item and group (slot + kind) at its pivot, moved to its value. */
-  private packLive = new Map<string, { group: Group; inner: Group; mesh: Mesh; edges: LineSegments | null; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; floorId: string; y: number; sig: string; target: number; value: number }>();
+  private packLive = new Map<string, { group: Group; inner: Group; mesh: Mesh; edges: LineSegments | null; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; floorId: string; y: number; sig: string; target: number; value: number; pivotY: number; ride: string | null; tint: number | null }>();
+  // fork: the colour glowing live parts take from their light (by "<furniture id>|<group key>")
+  private liveTints = new Map<string, number>();
   private liveValues = new Map<string, number>();
   private liveLast = 0;
   private fanLast = 0;
@@ -5790,6 +5792,8 @@ export class FloorplanViewer {
   /** The live parts' values from Home Assistant: each group with its slot's entity (or the item's own with one slot). */
   setLiveStates(states: Record<string, HassEntity>, own: (furnitureId: string) => string | null): void {
     const values = new Map<string, number>();
+    const tints = new Map<string, number>();
+    this.liveTints = tints;
     for (const fv of this.floors) {
       for (const f of fv.floor.furniture) {
         const item = packItem(f.type);
@@ -5797,6 +5801,8 @@ export class FloorplanViewer {
         for (const [key, g] of liveGroups(item.parts)) {
           const ent = slotEntity(f.binds, g.bind.slot, item.slots?.length ?? 0, own(f.id), item.slots?.find((sl) => sl.id === g.bind.slot)?.domains);
           values.set(`${f.id}|${key}`, ent ? bindValue(g.bind.kind, states[ent]) : NaN);
+          const tint = ent && g.bind.kind === "glow" ? bindTint(states[ent]) : null;
+          if (tint !== null) tints.set(`${f.id}|${key}`, tint);
         }
       }
     }
@@ -5816,7 +5822,9 @@ export class FloorplanViewer {
         for (const key of liveGroups(item.parts).keys()) {
           const id = `${f.id}|${key}`;
           seen.add(id);
-          const sig = [f.x, f.z, f.rotation, f.w, f.d, f.h, f.mirror ? 1 : 0, base, fv.floor.id, this.style.id, this.zoomStyle?.id ?? "", f.finish ? JSON.stringify(f.finish) : ""].join("|");
+          // fork: an item standing on a surface that rises (a monitor on a standing desk) rides along with it
+          const ride = item.mount === "surface" ? this.rideSupport(fv.floor, f) : null;
+          const sig = [f.x, f.z, f.rotation, f.w, f.d, f.h, f.mirror ? 1 : 0, base, fv.floor.id, this.style.id, this.zoomStyle?.id ?? "", f.finish ? JSON.stringify(f.finish) : "", ride ?? ""].join("|");
           let live = this.packLive.get(id);
           if (live && live.sig !== sig) {
             live.group.removeFromParent();
@@ -5848,11 +5856,16 @@ export class FloorplanViewer {
             group.position.set(f.x, base, f.z);
             group.rotation.y = -(f.rotation * DEG);
             if (f.mirror) group.scale.x = -1;
-            live = { group, inner, mesh, edges, mat, bind: made.bind, depth: made.depth, height: made.height, rest: made.rest, floorId: fv.floor.id, y: base + made.pivot[1], sig, target: NaN, value: NaN };
+            live = { group, inner, mesh, edges, mat, bind: made.bind, depth: made.depth, height: made.height, rest: made.rest, floorId: fv.floor.id, y: base + made.pivot[1], sig, target: NaN, value: NaN, pivotY: made.pivot[1], ride, tint: null };
             this.packLive.set(id, live);
             this.poseLive(live, 0);
           }
           live.target = this.liveValues.get(id) ?? NaN;
+          const tint = this.liveTints.get(id) ?? null;
+          if (tint !== live.tint) {
+            live.tint = tint;
+            this.poseLive(live, 0);
+          }
         }
       }
     }
@@ -5867,8 +5880,19 @@ export class FloorplanViewer {
     this.liveLast = 0;
   }
 
+  /** fork: the rising part ("<furniture id>|<group key>") of the surface an item stands on, null on a still one. */
+  private rideSupport(floor: Floor, f: Furniture): string | null {
+    for (const g of floor.furniture) {
+      if (g === f) continue;
+      const item = packItem(g.type);
+      const key = item?.surface ? liftKey(item.parts) : null;
+      if (key && pointInPolygon([f.x, f.z], furnitureFootprint(g))) return `${g.id}|${key}`;
+    }
+    return null;
+  }
+
   /** A live part at its value: turned open, slid out, filled, tinted. */
-  private poseLive(l: { inner: Group; mesh: Mesh; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; value: number }, now: number): void {
+  private poseLive(l: { inner: Group; mesh: Mesh; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; value: number; tint?: number | null }, now: number): void {
     const b = l.bind;
     // no entity linked: the part as the item was drawn before (closed, full, in its own colour)
     if (Number.isNaN(l.value)) {
@@ -5909,9 +5933,11 @@ export class FloorplanViewer {
       }
       case "glow":
         // its own colour, dim while off and full while on
-        l.mat?.color.setHex(l.rest).multiplyScalar(0.22 + 0.78 * Math.max(0, Math.min(1, v)));
+        // (fork: in its light's colour while that has one)
+        l.mat?.color.setHex(l.tint ?? l.rest).multiplyScalar(0.22 + 0.78 * Math.max(0, Math.min(1, v)));
         break;
       case "spin":
+      case "ride":
         break;
     }
   }
@@ -5953,6 +5979,14 @@ export class FloorplanViewer {
       }
       if (l.bind.kind === "blink" && l.value < -0.5) moving = true;
       this.poseLive(l, now);
+    }
+    // fork: what stands on a rising surface is carried by it
+    for (const l of this.packLive.values()) {
+      const y = l.pivotY + (l.ride ? (this.packLive.get(l.ride)?.mesh.position.y ?? 0) : 0);
+      if (Math.abs(l.inner.position.y - y) > 1e-5) {
+        l.inner.position.y = y;
+        moving = true;
+      }
     }
     if (!moving) this.liveLast = 0;
     return moving;

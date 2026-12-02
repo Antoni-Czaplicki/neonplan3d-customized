@@ -107,7 +107,7 @@ PART_SCHEMA = vol.Schema(
         vol.Optional("bind"): vol.Schema(
             {
                 vol.Required("slot"): vol.All(str, vol.Match(r"^[a-z0-9_]{1,24}$")),
-                vol.Required("kind"): vol.In(["open", "slide", "spin", "level", "blink", "glow", "lift"]),
+                vol.Required("kind"): vol.In(["open", "slide", "spin", "level", "blink", "glow", "lift", "ride"]),
                 vol.Optional("hinge"): vol.In(["left", "right", "top", "bottom"]),
                 vol.Optional("axis"): vol.In(["x", "y", "z"]),
                 vol.Optional("amount"): vol.All(vol.Coerce(float), vol.Range(min=0, max=180)),

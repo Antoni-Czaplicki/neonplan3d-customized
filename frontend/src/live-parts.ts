@@ -8,8 +8,10 @@
  */
 import type { HassEntity } from "./types.ts";
 
-export type BindKind = "open" | "slide" | "spin" | "level" | "blink" | "glow" | "lift";
-export const BIND_KINDS: readonly BindKind[] = ["open", "slide", "spin", "level", "blink", "glow", "lift"];
+// fork: "lift" rises with a position; "ride" does nothing of its own – it only makes the part a live one, so an item
+// standing on a rising surface (a monitor on a standing desk) rides along with it
+export type BindKind = "open" | "slide" | "spin" | "level" | "blink" | "glow" | "lift" | "ride";
+export const BIND_KINDS: readonly BindKind[] = ["open", "slide", "spin", "level", "blink", "glow", "lift", "ride"];
 
 /** A part's tie to its item's slot: what it does and how far (degrees for "open", a share of the depth for "slide", a share of the height for "lift"). */
 export interface PartBind {
@@ -45,6 +47,20 @@ export function liveKey(b: PartBind): string {
   return `${b.slot}|${b.kind}|${b.hinge ?? ""}|${b.axis ?? ""}|${b.amount ?? ""}`;
 }
 
+/** fork: the colour a glowing part takes from its light (its RGB colour while on), null to keep the part's own. */
+export function bindTint(st: HassEntity | undefined): number | null {
+  const rgb = st?.state === "on" ? st.attributes?.rgb_color : null;
+  if (!Array.isArray(rgb) || rgb.length < 3 || !rgb.every((c) => typeof c === "number")) return null;
+  const [r, g, b] = rgb.map((c) => Math.max(0, Math.min(255, Math.round(c as number))));
+  return (r << 16) | (g << 8) | b;
+}
+
+/** fork: the key of an item's parts that rise ("lift"), null when it has none: what stands on it rides along. */
+export function liftKey<P extends { bind?: PartBind }>(parts: readonly P[] | null | undefined): string | null {
+  const p = parts?.find((x) => x.bind?.kind === "lift");
+  return p?.bind ? liveKey(p.bind) : null;
+}
+
 export function hasLiveParts(item: { parts: readonly { bind?: PartBind }[] } | null | undefined): boolean {
   return !!item?.parts.some((p) => p.bind);
 }
@@ -67,7 +83,7 @@ function percent(st: HassEntity): number | null {
  * light 1 (fine, on), 0 (off) or -1 (a fault, unavailable). Without an entity: rest (0).
  */
 export function bindValue(kind: BindKind, st: HassEntity | undefined): number {
-  if (!st) return 0;
+  if (!st || kind === "ride") return 0;
   const state = String(st.state ?? "");
   if (kind === "blink") {
     if (BAD.test(state)) return -1;
