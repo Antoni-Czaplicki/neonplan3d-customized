@@ -4,7 +4,7 @@
   "id": "antek.flat",
   "name": "Antek's flat",
   "publisher": "Antek",
-  "release": 5,
+  "release": 6,
   "description": "Furniture of one flat: a standing desk that rises with its cover, what stands on it, a tall gaming chair.",
   "items": [
     {
@@ -910,7 +910,8 @@
           "x2": 0,
           "z2": 0.48
         }
-      ]
+      ],
+      "light": "table"
     },
     {
       "id": "rgb_mat",
@@ -1030,17 +1031,19 @@
       ]
     },
     {
-      "id": "floor_lamp_duo",
+      "id": "floor_uplighter",
       "name": {
-        "en": "Floor lamp with reading light",
-        "de": "Deckenfluter mit Leselicht",
-        "pl": "Lampa stojąca z lampką do czytania"
+        "en": "Floor uplighter",
+        "de": "Deckenfluter",
+        "pl": "Lampa stojąca (górna)"
       },
       "size": [
-        0.3,
-        0.44,
+        0.32,
+        0.32,
         1.8
       ],
+      "light": "uplight",
+      "group": "lamp",
       "room": [
         "living",
         "bedroom",
@@ -1052,39 +1055,13 @@
         "uplight",
         "lampa"
       ],
-      "slots": [
-        {
-          "id": "top",
-          "name": {
-            "en": "Top light",
-            "de": "Oberes Licht",
-            "pl": "Górne światło"
-          },
-          "domains": [
-            "light",
-            "switch"
-          ]
-        },
-        {
-          "id": "reading",
-          "name": {
-            "en": "Reading light",
-            "de": "Leselicht",
-            "pl": "Dolne światło"
-          },
-          "domains": [
-            "light",
-            "switch"
-          ]
-        }
-      ],
       "parts": [
         {
           "shape": "cyl",
           "x": 0.0,
-          "z": -0.1591,
-          "w": 0.8667,
-          "d": 0.5909,
+          "z": 0.0,
+          "w": 0.8125,
+          "d": 0.8125,
           "y": 0.0,
           "h": 0.0139,
           "color": "white"
@@ -1092,76 +1069,119 @@
         {
           "shape": "cyl",
           "x": 0.0,
-          "z": -0.1591,
-          "w": 0.0933,
-          "d": 0.0636,
+          "z": 0.0,
+          "w": 0.0875,
+          "d": 0.0875,
           "y": 0.0139,
           "h": 0.9056,
           "color": "white"
         },
         {
+          "shape": "cyl",
+          "x": 0.0,
+          "z": 0.0,
+          "w": 0.1875,
+          "d": 0.1875,
+          "y": 0.8889,
+          "h": 0.0333,
+          "color": "white"
+        },
+        {
           "shape": "loft",
           "x": 0.0,
-          "z": -0.1591,
-          "w": 0.3,
-          "d": 0.2045,
+          "z": 0.0,
+          "w": 0.2812,
+          "d": 0.2812,
           "y": 0.9194,
           "h": 0.0806,
           "color": "#ffe6c0",
           "tx": 0.0,
-          "tz": -0.1591,
-          "tw": 1.0,
-          "td": 0.6818,
-          "bind": {
-            "slot": "top",
-            "kind": "glow"
-          }
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": -0.1136,
-          "w": 0.0667,
-          "d": 0.0455,
-          "y": 0.6778,
-          "h": 0.0278,
-          "color": "white",
-          "tx": 0.0,
-          "tz": 0.2273,
-          "tw": 0.0667,
-          "td": 0.0455
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": 0.2955,
-          "w": 0.3333,
-          "d": 0.2273,
-          "y": 0.65,
-          "h": 0.0556,
-          "color": "#ffe6c0",
-          "tx": 0.0,
-          "tz": 0.25,
-          "tw": 0.1667,
-          "td": 0.1136,
-          "bind": {
-            "slot": "reading",
-            "kind": "glow"
-          }
+          "tz": 0.0,
+          "tw": 0.9375,
+          "td": 0.9375,
+          "glow": true
         }
       ],
       "symbol": [
         {
           "shape": "circle",
           "x": 0,
-          "z": -0.1591,
+          "z": 0,
           "r": 0.5
+        }
+      ]
+    },
+    {
+      "id": "reading_shade",
+      "name": {
+        "en": "Reading light on a floor lamp",
+        "de": "Leselicht am Deckenfluter",
+        "pl": "Lampka do czytania (dolna)"
+      },
+      "size": [
+        0.14,
+        0.3,
+        1.27
+      ],
+      "light": "table",
+      "group": "lamp",
+      "room": [
+        "living",
+        "bedroom",
+        "office"
+      ],
+      "tags": [
+        "lamp",
+        "reading light",
+        "lampka"
+      ],
+      "parts": [
+        {
+          "shape": "cyl",
+          "x": 0.0,
+          "z": -0.4533,
+          "w": 0.25,
+          "d": 0.1167,
+          "y": 0.9488,
+          "h": 0.0236,
+          "color": "white"
         },
+        {
+          "shape": "loft",
+          "x": 0.0,
+          "z": -0.45,
+          "w": 0.1429,
+          "d": 0.0667,
+          "y": 0.9567,
+          "h": 0.0236,
+          "color": "white",
+          "tx": 0.0,
+          "tz": 0.2333,
+          "tw": 0.1429,
+          "td": 0.0667
+        },
+        {
+          "shape": "loft",
+          "x": 0.0,
+          "z": 0.3333,
+          "w": 0.8571,
+          "d": 0.4,
+          "y": 0.9055,
+          "h": 0.0866,
+          "color": "#ffe6c0",
+          "tx": 0.0,
+          "tz": 0.2833,
+          "tw": 0.4286,
+          "td": 0.2,
+          "glow": true
+        }
+      ],
+      "symbol": [
         {
           "shape": "circle",
           "x": 0,
-          "z": 0.2955,
-          "r": 0.17
+          "z": 0.33,
+          "r": 0.45
         }
       ]
     }
