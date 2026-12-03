@@ -4,7 +4,7 @@
   "id": "antek.bath",
   "name": "Antek's flat, more pieces",
   "publisher": "Antek",
-  "release": 19,
+  "release": 20,
   "description": "Pieces of one flat: a quarter-round shower, a wall-hung WC on its ledge, a vanity, a round mirror, a towel ladder, a half-round console, an air purifier, a floor lamp with a reading arm, a gas cooker and a chimney hood, a printer.",
   "items": [
     {
@@ -2630,9 +2630,9 @@
         {
           "shape": "box",
           "x": 0,
-          "z": 0,
+          "z": -0.01,
           "w": 1,
-          "d": 1,
+          "d": 0.98,
           "y": 0,
           "h": 0.94,
           "color": "white",

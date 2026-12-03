@@ -485,8 +485,22 @@ export const fridgeLive = (f: Pick<Furniture, "type" | "door_left" | "door_right
 function fridge(b: Builder, w: number, d: number, h: number, live = false): void {
   if (live) {
     // fork: the doors are drawn on their own (they swing with their sensors), the cabinet stops behind them
-    b.box(-w / 2, w / 2, 0, h, -d / 2, d / 2 - FRIDGE_DOOR, C.white, C.whiteTop, EDGE_FURN);
-    b.box(-w / 2 + 0.02, w / 2 - 0.02, 0.06, h - 0.04, d / 2 - FRIDGE_DOOR - 0.001, d / 2 - FRIDGE_DOOR, C.glass, C.glass);
+    // a hollow cabinet: walls, a divider between fridge and freezer and shelves, seen while a door stands open
+    const f = d / 2 - FRIDGE_DOOR;
+    const t = 0.03;
+    b.box(-w / 2, w / 2, 0, h, -d / 2, -d / 2 + t, C.white, C.whiteTop, EDGE_FURN);
+    b.box(-w / 2, -w / 2 + t, 0, h, -d / 2, f, C.white, C.whiteTop, EDGE_FURN);
+    b.box(w / 2 - t, w / 2, 0, h, -d / 2, f, C.white, C.whiteTop, EDGE_FURN);
+    b.box(-w / 2 + t, w / 2 - t, h - t, h, -d / 2, f, C.white, C.whiteTop, EDGE_FURN);
+    b.box(-w / 2 + t, w / 2 - t, 0, 0.04, -d / 2, f, C.white, C.whiteTop, EDGE_FURN);
+    const split = h * FRIDGE_SPLIT;
+    b.box(-w / 2 + t, w / 2 - t, split - 0.025, split + 0.025, -d / 2 + t, f, C.white, C.whiteTop, EDGE_FAINT);
+    const shelf = (y: number) => b.box(-w / 2 + t, w / 2 - t, y, y + 0.008, -d / 2 + t, f - 0.02, C.glass, C.glass, EDGE_FAINT);
+    const room = h - t - (split + 0.025);
+    for (const k of [0.25, 0.5, 0.75]) shelf(split + 0.025 + room * k);
+    // the crisper drawer at the bottom of the fridge, freezer drawers below
+    b.box(-w / 2 + t + 0.01, w / 2 - t - 0.01, split + 0.025, split + 0.025 + room * 0.2, f - 0.1, f - 0.02, C.glass, C.glass, EDGE_FAINT);
+    for (const k of [1 / 3, 2 / 3]) b.box(-w / 2 + t, w / 2 - t, 0.04 + (split - 0.065) * k - 0.004, 0.04 + (split - 0.065) * k + 0.004, -d / 2 + t, f - 0.01, C.body, C.bodyTop, EDGE_FAINT);
     return;
   }
   b.box(-w / 2, w / 2, 0, h, -d / 2, d / 2, C.white, C.whiteTop, EDGE_FURN);
@@ -906,7 +920,7 @@ export function pushFridgeStackDoors(buf: GeoBuffer, f: Pick<Furniture, "x" | "z
   const dw = f.w - 0.006;
   const split = base + f.h * FRIDGE_SPLIT;
   const door = (ya: number, yb: number, open: number, handleUp: boolean) => {
-    const angle = open * 1.83;
+    const angle = (open * Math.PI) / 2; // fork: up to 90 degrees, so a door against a wall stays out of it
     const front = new Color(C.white).lerp(red, open);
     const side = new Color(C.body).lerp(red, open * 0.8);
     const ca = Math.cos(angle);
