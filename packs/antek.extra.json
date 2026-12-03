@@ -1,0 +1,133 @@
+{
+  "format": "fp3dpack",
+  "version": 1,
+  "id": "antek.extra",
+  "name": "Antek's flat, small things",
+  "publisher": "Antek",
+  "release": 1,
+  "description": "A Google Home Mini smart speaker.",
+  "items": [
+    {
+      "id": "home_mini",
+      "name": {
+        "en": "Google Home Mini",
+        "de": "Google Home Mini",
+        "pl": "Google Home Mini"
+      },
+      "size": [
+        0.1,
+        0.1,
+        0.042
+      ],
+      "group": "media",
+      "room": [
+        "bedroom",
+        "living",
+        "office",
+        "kitchen"
+      ],
+      "tags": [
+        "speaker",
+        "google",
+        "nest",
+        "głośnik"
+      ],
+      "electric": true,
+      "parts": [
+        {
+          "shape": "cyl",
+          "x": 0,
+          "z": 0,
+          "w": 0.9,
+          "d": 0.9,
+          "y": 0,
+          "h": 0.3,
+          "color": "white",
+          "edges": "faint"
+        },
+        {
+          "shape": "cyl",
+          "x": 0,
+          "z": 0,
+          "w": 1,
+          "d": 1,
+          "y": 0.3,
+          "h": 0.45,
+          "color": "#c9c9c9"
+        },
+        {
+          "shape": "cyl",
+          "x": 0,
+          "z": 0,
+          "w": 0.92,
+          "d": 0.92,
+          "y": 0.75,
+          "h": 0.13,
+          "color": "#c9c9c9"
+        },
+        {
+          "shape": "cyl",
+          "x": 0,
+          "z": 0,
+          "w": 0.74,
+          "d": 0.74,
+          "y": 0.88,
+          "h": 0.105,
+          "color": "#c9c9c9"
+        },
+        {
+          "shape": "cyl",
+          "x": -0.18,
+          "z": 0,
+          "w": 0.06,
+          "d": 0.06,
+          "y": 0.985,
+          "h": 0.015,
+          "color": "#ffffff",
+          "glow": true
+        },
+        {
+          "shape": "cyl",
+          "x": -0.06,
+          "z": 0,
+          "w": 0.06,
+          "d": 0.06,
+          "y": 0.985,
+          "h": 0.015,
+          "color": "#ffffff",
+          "glow": true
+        },
+        {
+          "shape": "cyl",
+          "x": 0.06,
+          "z": 0,
+          "w": 0.06,
+          "d": 0.06,
+          "y": 0.985,
+          "h": 0.015,
+          "color": "#ffffff",
+          "glow": true
+        },
+        {
+          "shape": "cyl",
+          "x": 0.18,
+          "z": 0,
+          "w": 0.06,
+          "d": 0.06,
+          "y": 0.985,
+          "h": 0.015,
+          "color": "#ffffff",
+          "glow": true
+        }
+      ],
+      "symbol": [
+        {
+          "shape": "circle",
+          "x": 0,
+          "z": 0,
+          "r": 0.5
+        }
+      ]
+    }
+  ]
+}
