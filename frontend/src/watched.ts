@@ -50,6 +50,8 @@ export function watchedEntities(hass: HomeAssistant, b: Building, w: WatchLinks)
   // Haushalt Pro: the bins' calendars and sensors, the mailboxes' flaps and doors
   const household = hasFeature("household") ? [...b.floors.flatMap((f) => f.furniture.flatMap(householdEntities)), b.settings.household?.notes ?? null].filter((id): id is string => !!id && id !== "none") : [];
   const weather = weatherEntity(hass, w.weatherEntityId ?? b.settings.weather_entity);
-  const all = [...placed, ...cameraSensors, ...links, ...power, ...furniture, ...states, ...doors, ...binds, ...robotRooms, ...roofWindowIds, ...solarIds, ...pictureRules, e.grid, e.solar, e.battery, e.battery_soc, e.consumption, e.tariff, ...presence, ...lights, ...heat, ...w.warnings, ...parking, ...motion, ...household, weather, "sun.sun"];
+  // fork: the map cameras that report where a robot vacuum is
+  const robotMaps = b.floors.flatMap((f) => f.furniture.map((m) => m.robot_map?.camera).filter((x): x is string => !!x));
+  const all = [...robotMaps, ...placed, ...cameraSensors, ...links, ...power, ...furniture, ...states, ...doors, ...binds, ...robotRooms, ...roofWindowIds, ...solarIds, ...pictureRules, e.grid, e.solar, e.battery, e.battery_soc, e.consumption, e.tariff, ...presence, ...lights, ...heat, ...w.warnings, ...parking, ...motion, ...household, weather, "sun.sun"];
   return [...new Set(all.filter((id): id is string => !!id))];
 }

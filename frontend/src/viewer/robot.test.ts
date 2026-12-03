@@ -57,3 +57,14 @@ test("the way to the first lane across the notch of a U-shaped room crosses a wa
   assert.equal(crossesOutline(u, [0, 2], [1, 3.5]), false);
   assert.equal(crossesOutline(u, [1, 0], [1, 2]), false);
 });
+
+test("fork: a robot with a reported position glides there, jumps when far and takes its heading", () => {
+  const info: RobotInfo = { id: "r", floorId: "f", rest: [0, 0], restHeading: 0, mode: "docked", room: null, live: [1, 0], liveHeading: Math.PI / 2 };
+  const m: RobotMotion = { pos: [0, 0], heading: 0, path: [], next: 0 };
+  for (let i = 0; i < 200; i++) stepRobot(m, info, 0.05);
+  assert.ok(Math.hypot(m.pos[0] - 1, m.pos[1]) < 0.03);
+  assert.ok(Math.abs(m.heading - Math.PI / 2) < 0.03);
+  info.live = [8, 6];
+  stepRobot(m, info, 0.05);
+  assert.deepEqual(m.pos, [8, 6]);
+});

@@ -3876,7 +3876,21 @@ export class Fp3dView3d extends LitElement {
         const on = (reported && b.floors.find((fl) => fl.id === reported.floor.id)) || floor;
         const room = reported?.room ?? rooms.find((r) => pointInPolygon(rest, r.points));
         const obstacles = mode === "cleaning" && room ? this.robotObstacles(on, room.points) : [];
-        out.push({ id: f.id, floorId: on.id, rest, restHeading: -a, mode, room: room?.points ?? null, roomId: room?.id ?? null, obstacles, ...(pack ? { model: { type: f.type, w: f.w, d: f.d, h: f.h } } : {}) });
+        // fork: a map camera that reports where the robot is places it live
+        let live: [number, number] | null = null;
+        let liveHeading: number | null = null;
+        const rm = f.robot_map;
+        const pos = rm?.camera ? (hass.states[rm.camera]?.attributes?.vacuum_position as { x?: number; y?: number; a?: number } | undefined) : undefined;
+        if (rm && rm.m.length === 6 && pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) {
+          const [m0, m1, m2, m3, m4, m5] = rm.m;
+          live = [m0 * pos.x! + m1 * pos.y! + m2, m3 * pos.x! + m4 * pos.y! + m5];
+          if (Number.isFinite(pos.a)) {
+            const r = (pos.a! * Math.PI) / 180;
+            // the robot's facing in the map, turned by the same transform (heading 0 faces +z)
+            liveHeading = Math.atan2(m0 * Math.cos(r) + m1 * Math.sin(r), m3 * Math.cos(r) + m4 * Math.sin(r));
+          }
+        }
+        out.push({ id: f.id, floorId: on.id, rest, restHeading: -a, mode, room: room?.points ?? null, roomId: room?.id ?? null, obstacles, live, liveHeading, ...(pack ? { model: { type: f.type, w: f.w, d: f.d, h: f.h } } : {}) });
       }
     }
     return out;

@@ -20,6 +20,9 @@ export interface RobotInfo {
   roomId?: string | null;
   /** Footprints of the furniture standing in its way (cabinets, sofas, beds; not tables or chairs). */
   obstacles?: Vec2[][];
+  /** fork: where the robot really is (from its map camera) and which way it faces; it drives there instead of lanes. */
+  live?: Vec2 | null;
+  liveHeading?: number | null;
   /** A pack's dock: the robot is built from the pack's own robot parts (its type and the item's size), #645. */
   model?: { type: string; w: number; d: number; h: number };
 }
@@ -133,6 +136,30 @@ const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
  */
 export function stepRobot(m: RobotMotion, info: RobotInfo, dt: number): boolean {
   let target: Vec2 | null = null;
+  if (info.live) {
+    // fork: a reported position: glide there (or jump when it is far, e.g. after the page was away) and take its heading
+    const lx = info.live[0] - m.pos[0];
+    const lz = info.live[1] - m.pos[1];
+    const far = Math.hypot(lx, lz);
+    if (far > 2.5) {
+      m.pos = [info.live[0], info.live[1]];
+      if (info.liveHeading != null) m.heading = info.liveHeading;
+      return true;
+    }
+    if (far < 0.02) {
+      if (info.liveHeading == null) return false;
+      const diff = wrap(info.liveHeading - m.heading);
+      if (Math.abs(diff) < 0.02) return false;
+      m.heading += Math.sign(diff) * Math.min(Math.abs(diff), ROBOT_TURN * dt);
+      return true;
+    }
+    const move = Math.min(far, ROBOT_SPEED * 1.5 * dt);
+    m.pos = [m.pos[0] + (lx / far) * move, m.pos[1] + (lz / far) * move];
+    const want = info.liveHeading ?? Math.atan2(lx, lz);
+    const diff = wrap(want - m.heading);
+    m.heading = wrap(m.heading + Math.sign(diff) * Math.min(Math.abs(diff), ROBOT_TURN * dt));
+    return true;
+  }
   if (info.mode === "cleaning") {
     if (!m.path.length) return false;
     target = m.path[m.next % m.path.length];

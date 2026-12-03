@@ -302,6 +302,15 @@ FURNITURE_SCHEMA = vol.Schema(
         vol.Optional("status", default=None): vol.Any(None, vol.All(str, vol.Length(max=255))),
         # robot vacuum: sensor naming the room it cleans right now (None = automatic)
         vol.Optional("room_sensor", default=None): vol.Any(None, vol.All(str, vol.Length(max=255))),
+        # fork: robot vacuum: a map camera reporting the robot's position (vacuum_position, mm) and the affine
+        # transform onto the plan: x = m0*vx + m1*vy + m2, z = m3*vx + m4*vy + m5 (metres)
+        vol.Optional("robot_map", default=None): vol.Any(
+            None,
+            {
+                vol.Required("camera"): vol.All(str, vol.Length(max=255)),
+                vol.Required("m"): vol.All([vol.Coerce(float)], vol.Length(min=6, max=6)),
+            },
+        ),
         # ask before switching the linked entity
         vol.Optional("confirm", default=False): bool,
         # its marker in 3D: None = automatic, always, without watts, or hidden

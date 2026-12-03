@@ -322,6 +322,11 @@ export interface Furniture {
   status?: EntityRef;
   /** Robot vacuum: sensor naming the room it cleans right now (null = automatic, "none" = the dock's room). */
   room_sensor?: EntityRef;
+  /**
+   * fork: robot vacuum: a map camera whose `vacuum_position` (x, y in mm, a in degrees) places the robot live, mapped
+   * onto the plan by x = m0·vx + m1·vy + m2, z = m3·vx + m4·vy + m5 (metres).
+   */
+  robot_map?: { camera: string; m: number[] } | null;
   /** Ask before switching the linked entity. */
   confirm?: boolean;
   /** Its marker in 3D: automatic (null), always shown, shown without watts, or hidden. */
