@@ -2133,7 +2133,8 @@ export function packGlowCentre(item: PackItem, f: Pick<Furniture, "x" | "z" | "r
   let sy = 0;
   let sz = 0;
   for (const p of fitParts(item, w, d, h)) {
-    if (!p.glow) continue;
+    // fork: a part that glows with its light (a desk lamp's bar) counts as well
+    if (!p.glow && p.bind?.kind !== "glow") continue;
     // a loft's centre lies between its bottom and its top rectangle; a turned part turns around its own centre
     const x = ((p.x + (p.shape === "loft" ? (p.tx ?? p.x) : p.x)) / 2) * w;
     const z = ((p.z + (p.shape === "loft" ? (p.tz ?? p.z) : p.z)) / 2) * d;

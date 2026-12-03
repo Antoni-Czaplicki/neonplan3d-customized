@@ -1,1189 +1,2142 @@
 {
-  "format": "fp3dpack",
-  "version": 1,
-  "id": "antek.flat",
-  "name": "Antek's flat",
-  "publisher": "Antek",
-  "release": 6,
-  "description": "Furniture of one flat: a standing desk that rises with its cover, what stands on it, a tall gaming chair.",
-  "items": [
+ "format": "fp3dpack",
+ "version": 1,
+ "id": "antek.flat",
+ "name": "Antek's flat",
+ "publisher": "Antek",
+ "release": 8,
+ "description": "Furniture of one flat: a standing desk that rises with its cover, what stands on it, a tall gaming chair.",
+ "items": [
+  {
+   "id": "standing_desk",
+   "name": {
+    "en": "Standing desk",
+    "de": "Stehschreibtisch",
+    "pl": "Biurko z regulacją"
+   },
+   "size": [
+    1.6,
+    0.75,
+    0.635
+   ],
+   "surface": true,
+   "room": [
+    "office",
+    "bedroom"
+   ],
+   "tags": [
+    "desk",
+    "standing desk",
+    "flexispot",
+    "biurko"
+   ],
+   "slots": [
     {
-      "id": "standing_desk",
-      "name": {
-        "en": "Standing desk",
-        "de": "Stehschreibtisch",
-        "pl": "Biurko z regulacją"
-      },
-      "size": [
-        1.6,
-        0.75,
-        0.635
-      ],
-      "surface": true,
-      "room": [
-        "office",
-        "bedroom"
-      ],
-      "tags": [
-        "desk",
-        "standing desk",
-        "flexispot",
-        "biurko"
-      ],
-      "slots": [
-        {
-          "id": "height",
-          "name": {
-            "en": "Height (cover)",
-            "de": "Höhe (Cover)",
-            "pl": "Wysokość (cover)"
-          },
-          "domains": [
-            "cover"
-          ]
-        }
-      ],
-      "parts": [
-        {
-          "shape": "box",
-          "x": -0.39,
-          "z": 0.0,
-          "w": 0.0438,
-          "d": 0.9333,
-          "y": 0.0,
-          "h": 0.0472,
-          "color": "white"
-        },
-        {
-          "shape": "box",
-          "x": -0.39,
-          "z": 0.0,
-          "w": 0.05,
-          "d": 0.1067,
-          "y": 0.0472,
-          "h": 0.8661,
-          "color": "white",
-          "edges": "faint"
-        },
-        {
-          "shape": "box",
-          "x": -0.39,
-          "z": 0.0,
-          "w": 0.0362,
-          "d": 0.08,
-          "y": 0.0315,
-          "h": 0.9291,
-          "color": "white",
-          "bind": {
-            "slot": "height",
-            "kind": "lift",
-            "amount": 0.8583
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.39,
-          "z": 0.0,
-          "w": 0.0438,
-          "d": 0.9333,
-          "y": 0.0,
-          "h": 0.0472,
-          "color": "white"
-        },
-        {
-          "shape": "box",
-          "x": 0.39,
-          "z": 0.0,
-          "w": 0.05,
-          "d": 0.1067,
-          "y": 0.0472,
-          "h": 0.8661,
-          "color": "white",
-          "edges": "faint"
-        },
-        {
-          "shape": "box",
-          "x": 0.39,
-          "z": 0.0,
-          "w": 0.0362,
-          "d": 0.08,
-          "y": 0.0315,
-          "h": 0.9291,
-          "color": "white",
-          "bind": {
-            "slot": "height",
-            "kind": "lift",
-            "amount": 0.8583
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.0,
-          "w": 0.7375,
-          "d": 0.08,
-          "y": 0.9213,
-          "h": 0.0394,
-          "color": "white",
-          "bind": {
-            "slot": "height",
-            "kind": "lift",
-            "amount": 0.8583
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.36,
-          "z": 0.46,
-          "w": 0.0687,
-          "d": 0.04,
-          "y": 0.9213,
-          "h": 0.0394,
-          "color": "dark",
-          "bind": {
-            "slot": "height",
-            "kind": "lift",
-            "amount": 0.8583
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.0,
-          "w": 1.0,
-          "d": 1.0,
-          "y": 0.9606,
-          "h": 0.0394,
-          "color": "white",
-          "edges": true,
-          "bind": {
-            "slot": "height",
-            "kind": "lift",
-            "amount": 0.8583
-          }
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "rect",
-          "x": 0,
-          "z": 0,
-          "w": 1,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": "gaming_chair",
-      "name": {
-        "en": "Gaming chair XL",
-        "de": "Gaming-Stuhl XL",
-        "pl": "Fotel gamingowy XL"
-      },
-      "size": [
-        0.74,
-        0.7,
-        1.3
-      ],
-      "room": [
-        "office",
-        "bedroom"
-      ],
-      "tags": [
-        "chair",
-        "gaming",
-        "office chair",
-        "fotel"
-      ],
-      "parts": [
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.1786,
-          "w": 0.4054,
-          "d": 0.0714,
-          "y": 0.0385,
-          "h": 0.0346,
-          "color": "metal",
-          "rot": 90.0
-        },
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": 0.3643,
-          "w": 0.0946,
-          "d": 0.1,
-          "y": 0.0,
-          "h": 0.0577,
-          "color": "dark"
-        },
-        {
-          "shape": "box",
-          "x": -0.2185,
-          "z": 0.0108,
-          "w": 0.4054,
-          "d": 0.0714,
-          "y": 0.0385,
-          "h": 0.0346,
-          "color": "metal",
-          "rot": 162.0
-        },
-        {
-          "shape": "cyl",
-          "x": -0.3856,
-          "z": 0.0682,
-          "w": 0.0946,
-          "d": 0.1,
-          "y": 0.0,
-          "h": 0.0577,
-          "color": "dark"
-        },
-        {
-          "shape": "box",
-          "x": -0.135,
-          "z": -0.2608,
-          "w": 0.4054,
-          "d": 0.0714,
-          "y": 0.0385,
-          "h": 0.0346,
-          "color": "metal",
-          "rot": 234.0
-        },
-        {
-          "shape": "cyl",
-          "x": -0.2383,
-          "z": -0.411,
-          "w": 0.0946,
-          "d": 0.1,
-          "y": 0.0,
-          "h": 0.0577,
-          "color": "dark"
-        },
-        {
-          "shape": "box",
-          "x": 0.135,
-          "z": -0.2608,
-          "w": 0.4054,
-          "d": 0.0714,
-          "y": 0.0385,
-          "h": 0.0346,
-          "color": "metal",
-          "rot": 306.0
-        },
-        {
-          "shape": "cyl",
-          "x": 0.2383,
-          "z": -0.411,
-          "w": 0.0946,
-          "d": 0.1,
-          "y": 0.0,
-          "h": 0.0577,
-          "color": "dark"
-        },
-        {
-          "shape": "box",
-          "x": 0.2185,
-          "z": 0.0108,
-          "w": 0.4054,
-          "d": 0.0714,
-          "y": 0.0385,
-          "h": 0.0346,
-          "color": "metal",
-          "rot": 18.0
-        },
-        {
-          "shape": "cyl",
-          "x": 0.3856,
-          "z": 0.0682,
-          "w": 0.0946,
-          "d": 0.1,
-          "y": 0.0,
-          "h": 0.0577,
-          "color": "dark"
-        },
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": -0.0643,
-          "w": 0.1486,
-          "d": 0.1571,
-          "y": 0.0538,
-          "h": 0.0538,
-          "color": "metal"
-        },
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": -0.0643,
-          "w": 0.1216,
-          "d": 0.1286,
-          "y": 0.1077,
-          "h": 0.0615,
-          "color": "dark"
-        },
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": -0.0643,
-          "w": 0.0743,
-          "d": 0.0786,
-          "y": 0.1692,
-          "h": 0.0692,
-          "color": "metal"
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.1071,
-          "w": 0.3108,
-          "d": 0.3429,
-          "y": 0.2362,
-          "h": 0.0462,
-          "color": "dark"
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.0786,
-          "w": 0.7095,
-          "d": 0.8357,
-          "y": 0.2808,
-          "h": 0.0808,
-          "color": "dark",
-          "edges": true
-        },
-        {
-          "shape": "box",
-          "x": -0.3176,
-          "z": 0.0929,
-          "w": 0.0743,
-          "d": 0.7714,
-          "y": 0.3615,
-          "h": 0.0154,
-          "color": "dark"
-        },
-        {
-          "shape": "box",
-          "x": -0.3243,
-          "z": 0.0786,
-          "w": 0.2568,
-          "d": 0.0929,
-          "y": 0.2577,
-          "h": 0.0231,
-          "color": "metal"
-        },
-        {
-          "shape": "box",
-          "x": -0.4284,
-          "z": 0.0786,
-          "w": 0.0473,
-          "d": 0.0857,
-          "y": 0.2692,
-          "h": 0.2385,
-          "color": "metal"
-        },
-        {
-          "shape": "box",
-          "x": -0.427,
-          "z": 0.0829,
-          "w": 0.1351,
-          "d": 0.3857,
-          "y": 0.5077,
-          "h": 0.0346,
-          "color": "dark",
-          "edges": "faint"
-        },
-        {
-          "shape": "box",
-          "x": -0.3784,
-          "z": -0.2071,
-          "w": 0.0473,
-          "d": 0.2857,
-          "y": 0.2846,
-          "h": 0.1154,
-          "color": "metal"
-        },
-        {
-          "shape": "loft",
-          "x": -0.3581,
-          "z": -0.1786,
-          "w": 0.0676,
-          "d": 0.1429,
-          "y": 0.3615,
-          "h": 0.1923,
-          "color": "dark",
-          "tx": -0.3581,
-          "tz": -0.2357,
-          "tw": 0.0676,
-          "td": 0.1429
-        },
-        {
-          "shape": "loft",
-          "x": -0.3541,
-          "z": -0.2786,
-          "w": 0.0676,
-          "d": 0.1429,
-          "y": 0.5846,
-          "h": 0.2154,
-          "color": "dark",
-          "tx": -0.3541,
-          "tz": -0.3429,
-          "tw": 0.0676,
-          "td": 0.1286
-        },
-        {
-          "shape": "box",
-          "x": 0.3176,
-          "z": 0.0929,
-          "w": 0.0743,
-          "d": 0.7714,
-          "y": 0.3615,
-          "h": 0.0154,
-          "color": "dark"
-        },
-        {
-          "shape": "box",
-          "x": 0.3243,
-          "z": 0.0786,
-          "w": 0.2568,
-          "d": 0.0929,
-          "y": 0.2577,
-          "h": 0.0231,
-          "color": "metal"
-        },
-        {
-          "shape": "box",
-          "x": 0.4284,
-          "z": 0.0786,
-          "w": 0.0473,
-          "d": 0.0857,
-          "y": 0.2692,
-          "h": 0.2385,
-          "color": "metal"
-        },
-        {
-          "shape": "box",
-          "x": 0.427,
-          "z": 0.0829,
-          "w": 0.1351,
-          "d": 0.3857,
-          "y": 0.5077,
-          "h": 0.0346,
-          "color": "dark",
-          "edges": "faint"
-        },
-        {
-          "shape": "box",
-          "x": 0.3784,
-          "z": -0.2071,
-          "w": 0.0473,
-          "d": 0.2857,
-          "y": 0.2846,
-          "h": 0.1154,
-          "color": "metal"
-        },
-        {
-          "shape": "loft",
-          "x": 0.3581,
-          "z": -0.1786,
-          "w": 0.0676,
-          "d": 0.1429,
-          "y": 0.3615,
-          "h": 0.1923,
-          "color": "dark",
-          "tx": 0.3581,
-          "tz": -0.2357,
-          "tw": 0.0676,
-          "td": 0.1429
-        },
-        {
-          "shape": "loft",
-          "x": 0.3541,
-          "z": -0.2786,
-          "w": 0.0676,
-          "d": 0.1429,
-          "y": 0.5846,
-          "h": 0.2154,
-          "color": "dark",
-          "tx": 0.3541,
-          "tz": -0.3429,
-          "tw": 0.0676,
-          "td": 0.1286
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": -0.2214,
-          "w": 0.6757,
-          "d": 0.1571,
-          "y": 0.3462,
-          "h": 0.4615,
-          "color": "dark",
-          "tx": 0.0,
-          "tz": -0.4,
-          "tw": 0.6757,
-          "td": 0.1429,
-          "edges": true
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": -0.4,
-          "w": 0.6757,
-          "d": 0.1429,
-          "y": 0.8077,
-          "h": 0.19,
-          "color": "dark",
-          "tx": 0.0,
-          "tz": -0.4286,
-          "tw": 0.3649,
-          "td": 0.1,
-          "edges": true
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": -0.3286,
-          "w": 0.3784,
-          "d": 0.1,
-          "y": 0.8231,
-          "h": 0.1154,
-          "color": "body",
-          "edges": "faint"
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "circle",
-          "x": 0,
-          "z": -0.0643,
-          "r": 0.46
-        },
-        {
-          "shape": "rect",
-          "x": 0,
-          "z": 0.0786,
-          "w": 0.7095,
-          "d": 0.8357
-        }
-      ]
-    },
-    {
-      "id": "monitor",
-      "name": {
-        "en": "Monitor",
-        "de": "Monitor",
-        "pl": "Monitor"
-      },
-      "size": [
-        0.62,
-        0.2,
-        0.46
-      ],
-      "mount": "surface",
-      "room": [
-        "office"
-      ],
-      "tags": [
-        "monitor",
-        "screen",
-        "display",
-        "ekran"
-      ],
-      "slots": [
-        {
-          "id": "screen",
-          "name": {
-            "en": "On (sensor or switch)",
-            "de": "An (Sensor oder Schalter)",
-            "pl": "Włączony (czujnik)"
-          },
-          "domains": [
-            "binary_sensor",
-            "switch",
-            "media_player",
-            "input_boolean"
-          ]
-        }
-      ],
-      "parts": [
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": -0.1,
-          "w": 0.3871,
-          "d": 0.8,
-          "y": 0.0,
-          "h": 0.0261,
-          "color": "metal",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": -0.3,
-          "w": 0.0806,
-          "d": 0.15,
-          "y": 0.0261,
-          "h": 0.4348,
-          "color": "metal",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": -0.1,
-          "w": 0.9919,
-          "d": 0.15,
-          "y": 0.2174,
-          "h": 0.7717,
-          "color": "dark",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": -0.015,
-          "w": 0.9597,
-          "d": 0.03,
-          "y": 0.25,
-          "h": 0.7174,
-          "color": "#5aa8ff",
-          "bind": {
-            "slot": "screen",
-            "kind": "glow"
-          }
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "rect",
-          "x": 0,
-          "z": -0.1,
-          "w": 0.99,
-          "d": 0.15,
-          "fill": true
-        }
-      ]
-    },
-    {
-      "id": "laptop",
-      "name": {
-        "en": "Laptop",
-        "de": "Laptop",
-        "pl": "Laptop"
-      },
-      "size": [
-        0.32,
-        0.24,
-        0.23
-      ],
-      "mount": "surface",
-      "room": [
-        "office"
-      ],
-      "tags": [
-        "laptop",
-        "macbook",
-        "notebook"
-      ],
-      "slots": [
-        {
-          "id": "screen",
-          "name": {
-            "en": "Active (sensor)",
-            "de": "Aktiv (Sensor)",
-            "pl": "Aktywny (czujnik)"
-          },
-          "domains": [
-            "binary_sensor",
-            "switch",
-            "input_boolean"
-          ]
-        }
-      ],
-      "parts": [
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.0208,
-          "w": 0.9688,
-          "d": 0.8958,
-          "y": 0.0,
-          "h": 0.0609,
-          "color": "metal",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.125,
-          "w": 0.8438,
-          "d": 0.4583,
-          "y": 0.0609,
-          "h": 0.0087,
-          "color": "dark",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": -0.4083,
-          "w": 0.9688,
-          "d": 0.0333,
-          "y": 0.0609,
-          "h": 0.913,
-          "color": "metal",
-          "tx": 0.0,
-          "tz": -0.4667,
-          "tw": 0.9688,
-          "td": 0.0333,
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": -0.3875,
-          "w": 0.9219,
-          "d": 0.0167,
-          "y": 0.0957,
-          "h": 0.8478,
-          "color": "#5aa8ff",
-          "tx": 0.0,
-          "tz": -0.4417,
-          "tw": 0.9219,
-          "td": 0.0167,
-          "bind": {
-            "slot": "screen",
-            "kind": "glow"
-          }
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "rect",
-          "x": 0,
-          "z": 0,
-          "w": 0.97,
-          "d": 0.9
-        }
-      ]
-    },
-    {
-      "id": "desk_lamp",
-      "name": {
-        "en": "Desk lamp with light bar",
-        "de": "Schreibtischlampe",
-        "pl": "Lampka biurkowa"
-      },
-      "size": [
-        0.16,
-        0.46,
-        0.44
-      ],
-      "mount": "surface",
-      "room": [
-        "office",
-        "bedroom"
-      ],
-      "tags": [
-        "lamp",
-        "desk lamp",
-        "xiaomi",
-        "lampka"
-      ],
-      "slots": [
-        {
-          "id": "light",
-          "name": {
-            "en": "Light",
-            "de": "Licht",
-            "pl": "Światło"
-          },
-          "domains": [
-            "light",
-            "switch"
-          ]
-        }
-      ],
-      "parts": [
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": -0.3261,
-          "w": 0.9375,
-          "d": 0.3261,
-          "y": 0.0,
-          "h": 0.0409,
-          "color": "white",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": -0.3261,
-          "w": 0.1,
-          "d": 0.0348,
-          "y": 0.0409,
-          "h": 0.9091,
-          "color": "white",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": -0.3261,
-          "w": 0.1875,
-          "d": 0.0652,
-          "y": 0.9205,
-          "h": 0.0682,
-          "color": "white",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.0652,
-          "w": 0.1875,
-          "d": 0.8261,
-          "y": 0.9364,
-          "h": 0.0364,
-          "color": "white",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.0978,
-          "w": 0.15,
-          "d": 0.7174,
-          "y": 0.9182,
-          "h": 0.0182,
-          "color": "#ffe2b0",
-          "bind": {
-            "slot": "light",
-            "kind": "glow"
-          }
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "circle",
-          "x": 0,
-          "z": -0.33,
-          "r": 0.45
-        },
-        {
-          "shape": "line",
-          "x1": 0,
-          "z1": -0.33,
-          "x2": 0,
-          "z2": 0.48
-        }
-      ],
-      "light": "table"
-    },
-    {
-      "id": "rgb_mat",
-      "name": {
-        "en": "Desk mat with lit rim",
-        "de": "Mauspad mit Leuchtrand",
-        "pl": "Podkładka RGB"
-      },
-      "size": [
-        0.8,
-        0.3,
-        0.012
-      ],
-      "mount": "surface",
-      "room": [
-        "office"
-      ],
-      "tags": [
-        "mousepad",
-        "desk mat",
-        "rgb",
-        "podkładka"
-      ],
-      "slots": [
-        {
-          "id": "light",
-          "name": {
-            "en": "Light",
-            "de": "Licht",
-            "pl": "Światło"
-          },
-          "domains": [
-            "light"
-          ]
-        }
-      ],
-      "parts": [
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.0,
-          "w": 0.97,
-          "d": 0.92,
-          "y": 0.0,
-          "h": 0.3333,
-          "color": "dark",
-          "bind": {
-            "slot": "ride",
-            "kind": "ride"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": -0.48,
-          "w": 1.0,
-          "d": 0.04,
-          "y": 0.0,
-          "h": 0.5833,
-          "color": "#40e0ff",
-          "bind": {
-            "slot": "light",
-            "kind": "glow"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.0,
-          "z": 0.48,
-          "w": 1.0,
-          "d": 0.04,
-          "y": 0.0,
-          "h": 0.5833,
-          "color": "#40e0ff",
-          "bind": {
-            "slot": "light",
-            "kind": "glow"
-          }
-        },
-        {
-          "shape": "box",
-          "x": -0.4925,
-          "z": 0.0,
-          "w": 0.015,
-          "d": 0.92,
-          "y": 0.0,
-          "h": 0.5833,
-          "color": "#40e0ff",
-          "bind": {
-            "slot": "light",
-            "kind": "glow"
-          }
-        },
-        {
-          "shape": "box",
-          "x": 0.4925,
-          "z": 0.0,
-          "w": 0.015,
-          "d": 0.92,
-          "y": 0.0,
-          "h": 0.5833,
-          "color": "#40e0ff",
-          "bind": {
-            "slot": "light",
-            "kind": "glow"
-          }
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "rect",
-          "x": 0,
-          "z": 0,
-          "w": 1,
-          "d": 1
-        }
-      ]
-    },
-    {
-      "id": "floor_uplighter",
-      "name": {
-        "en": "Floor uplighter",
-        "de": "Deckenfluter",
-        "pl": "Lampa stojąca (górna)"
-      },
-      "size": [
-        0.32,
-        0.32,
-        1.8
-      ],
-      "light": "uplight",
-      "group": "lamp",
-      "room": [
-        "living",
-        "bedroom",
-        "office"
-      ],
-      "tags": [
-        "lamp",
-        "floor lamp",
-        "uplight",
-        "lampa"
-      ],
-      "parts": [
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": 0.0,
-          "w": 0.8125,
-          "d": 0.8125,
-          "y": 0.0,
-          "h": 0.0139,
-          "color": "white"
-        },
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": 0.0,
-          "w": 0.0875,
-          "d": 0.0875,
-          "y": 0.0139,
-          "h": 0.9056,
-          "color": "white"
-        },
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": 0.0,
-          "w": 0.1875,
-          "d": 0.1875,
-          "y": 0.8889,
-          "h": 0.0333,
-          "color": "white"
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": 0.0,
-          "w": 0.2812,
-          "d": 0.2812,
-          "y": 0.9194,
-          "h": 0.0806,
-          "color": "#ffe6c0",
-          "tx": 0.0,
-          "tz": 0.0,
-          "tw": 0.9375,
-          "td": 0.9375,
-          "glow": true
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "circle",
-          "x": 0,
-          "z": 0,
-          "r": 0.5
-        }
-      ]
-    },
-    {
-      "id": "reading_shade",
-      "name": {
-        "en": "Reading light on a floor lamp",
-        "de": "Leselicht am Deckenfluter",
-        "pl": "Lampka do czytania (dolna)"
-      },
-      "size": [
-        0.14,
-        0.3,
-        1.27
-      ],
-      "light": "table",
-      "group": "lamp",
-      "room": [
-        "living",
-        "bedroom",
-        "office"
-      ],
-      "tags": [
-        "lamp",
-        "reading light",
-        "lampka"
-      ],
-      "parts": [
-        {
-          "shape": "cyl",
-          "x": 0.0,
-          "z": -0.4533,
-          "w": 0.25,
-          "d": 0.1167,
-          "y": 0.9488,
-          "h": 0.0236,
-          "color": "white"
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": -0.45,
-          "w": 0.1429,
-          "d": 0.0667,
-          "y": 0.9567,
-          "h": 0.0236,
-          "color": "white",
-          "tx": 0.0,
-          "tz": 0.2333,
-          "tw": 0.1429,
-          "td": 0.0667
-        },
-        {
-          "shape": "loft",
-          "x": 0.0,
-          "z": 0.3333,
-          "w": 0.8571,
-          "d": 0.4,
-          "y": 0.9055,
-          "h": 0.0866,
-          "color": "#ffe6c0",
-          "tx": 0.0,
-          "tz": 0.2833,
-          "tw": 0.4286,
-          "td": 0.2,
-          "glow": true
-        }
-      ],
-      "symbol": [
-        {
-          "shape": "circle",
-          "x": 0,
-          "z": 0.33,
-          "r": 0.45
-        }
-      ]
+     "id": "height",
+     "name": {
+      "en": "Height (cover)",
+      "de": "Höhe (Cover)",
+      "pl": "Wysokość (cover)"
+     },
+     "domains": [
+      "cover"
+     ]
     }
-  ]
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": -0.39,
+     "z": 0.0,
+     "w": 0.0438,
+     "d": 0.9333,
+     "y": 0.0,
+     "h": 0.0472,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": -0.39,
+     "z": 0.0,
+     "w": 0.05,
+     "d": 0.1067,
+     "y": 0.0472,
+     "h": 0.8661,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": -0.39,
+     "z": 0.0,
+     "w": 0.0362,
+     "d": 0.08,
+     "y": 0.0315,
+     "h": 0.9291,
+     "color": "white",
+     "bind": {
+      "slot": "height",
+      "kind": "lift",
+      "amount": 0.8583
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.39,
+     "z": 0.0,
+     "w": 0.0438,
+     "d": 0.9333,
+     "y": 0.0,
+     "h": 0.0472,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0.39,
+     "z": 0.0,
+     "w": 0.05,
+     "d": 0.1067,
+     "y": 0.0472,
+     "h": 0.8661,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.39,
+     "z": 0.0,
+     "w": 0.0362,
+     "d": 0.08,
+     "y": 0.0315,
+     "h": 0.9291,
+     "color": "white",
+     "bind": {
+      "slot": "height",
+      "kind": "lift",
+      "amount": 0.8583
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.0,
+     "w": 0.7375,
+     "d": 0.08,
+     "y": 0.9213,
+     "h": 0.0394,
+     "color": "white",
+     "bind": {
+      "slot": "height",
+      "kind": "lift",
+      "amount": 0.8583
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.36,
+     "z": 0.46,
+     "w": 0.0687,
+     "d": 0.04,
+     "y": 0.9213,
+     "h": 0.0394,
+     "color": "dark",
+     "bind": {
+      "slot": "height",
+      "kind": "lift",
+      "amount": 0.8583
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.0,
+     "w": 1.0,
+     "d": 1.0,
+     "y": 0.9606,
+     "h": 0.0394,
+     "color": "white",
+     "edges": true,
+     "bind": {
+      "slot": "height",
+      "kind": "lift",
+      "amount": 0.8583
+     }
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0,
+     "w": 1,
+     "d": 1
+    }
+   ]
+  },
+  {
+   "id": "gaming_chair",
+   "name": {
+    "en": "Gaming chair XL",
+    "de": "Gaming-Stuhl XL",
+    "pl": "Fotel gamingowy XL"
+   },
+   "size": [
+    0.74,
+    0.7,
+    1.3
+   ],
+   "room": [
+    "office",
+    "bedroom"
+   ],
+   "tags": [
+    "chair",
+    "gaming",
+    "office chair",
+    "fotel"
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.1786,
+     "w": 0.4054,
+     "d": 0.0714,
+     "y": 0.0385,
+     "h": 0.0346,
+     "color": "metal",
+     "rot": 90.0
+    },
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": 0.3643,
+     "w": 0.0946,
+     "d": 0.1,
+     "y": 0.0,
+     "h": 0.0577,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": -0.2185,
+     "z": 0.0108,
+     "w": 0.4054,
+     "d": 0.0714,
+     "y": 0.0385,
+     "h": 0.0346,
+     "color": "metal",
+     "rot": 162.0
+    },
+    {
+     "shape": "cyl",
+     "x": -0.3856,
+     "z": 0.0682,
+     "w": 0.0946,
+     "d": 0.1,
+     "y": 0.0,
+     "h": 0.0577,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": -0.135,
+     "z": -0.2608,
+     "w": 0.4054,
+     "d": 0.0714,
+     "y": 0.0385,
+     "h": 0.0346,
+     "color": "metal",
+     "rot": 234.0
+    },
+    {
+     "shape": "cyl",
+     "x": -0.2383,
+     "z": -0.411,
+     "w": 0.0946,
+     "d": 0.1,
+     "y": 0.0,
+     "h": 0.0577,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0.135,
+     "z": -0.2608,
+     "w": 0.4054,
+     "d": 0.0714,
+     "y": 0.0385,
+     "h": 0.0346,
+     "color": "metal",
+     "rot": 306.0
+    },
+    {
+     "shape": "cyl",
+     "x": 0.2383,
+     "z": -0.411,
+     "w": 0.0946,
+     "d": 0.1,
+     "y": 0.0,
+     "h": 0.0577,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0.2185,
+     "z": 0.0108,
+     "w": 0.4054,
+     "d": 0.0714,
+     "y": 0.0385,
+     "h": 0.0346,
+     "color": "metal",
+     "rot": 18.0
+    },
+    {
+     "shape": "cyl",
+     "x": 0.3856,
+     "z": 0.0682,
+     "w": 0.0946,
+     "d": 0.1,
+     "y": 0.0,
+     "h": 0.0577,
+     "color": "dark"
+    },
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": -0.0643,
+     "w": 0.1486,
+     "d": 0.1571,
+     "y": 0.0538,
+     "h": 0.0538,
+     "color": "metal"
+    },
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": -0.0643,
+     "w": 0.1216,
+     "d": 0.1286,
+     "y": 0.1077,
+     "h": 0.0615,
+     "color": "dark"
+    },
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": -0.0643,
+     "w": 0.0743,
+     "d": 0.0786,
+     "y": 0.1692,
+     "h": 0.0692,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.1071,
+     "w": 0.3108,
+     "d": 0.3429,
+     "y": 0.2362,
+     "h": 0.0462,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.0786,
+     "w": 0.7095,
+     "d": 0.8357,
+     "y": 0.2808,
+     "h": 0.0808,
+     "color": "dark",
+     "edges": true
+    },
+    {
+     "shape": "box",
+     "x": -0.3176,
+     "z": 0.0929,
+     "w": 0.0743,
+     "d": 0.7714,
+     "y": 0.3615,
+     "h": 0.0154,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": -0.3243,
+     "z": 0.0786,
+     "w": 0.2568,
+     "d": 0.0929,
+     "y": 0.2577,
+     "h": 0.0231,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": -0.4284,
+     "z": 0.0786,
+     "w": 0.0473,
+     "d": 0.0857,
+     "y": 0.2692,
+     "h": 0.2385,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": -0.427,
+     "z": 0.0829,
+     "w": 0.1351,
+     "d": 0.3857,
+     "y": 0.5077,
+     "h": 0.0346,
+     "color": "dark",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": -0.3784,
+     "z": -0.2071,
+     "w": 0.0473,
+     "d": 0.2857,
+     "y": 0.2846,
+     "h": 0.1154,
+     "color": "metal"
+    },
+    {
+     "shape": "loft",
+     "x": -0.3581,
+     "z": -0.1786,
+     "w": 0.0676,
+     "d": 0.1429,
+     "y": 0.3615,
+     "h": 0.1923,
+     "color": "dark",
+     "tx": -0.3581,
+     "tz": -0.2357,
+     "tw": 0.0676,
+     "td": 0.1429
+    },
+    {
+     "shape": "loft",
+     "x": -0.3541,
+     "z": -0.2786,
+     "w": 0.0676,
+     "d": 0.1429,
+     "y": 0.5846,
+     "h": 0.2154,
+     "color": "dark",
+     "tx": -0.3541,
+     "tz": -0.3429,
+     "tw": 0.0676,
+     "td": 0.1286
+    },
+    {
+     "shape": "box",
+     "x": 0.3176,
+     "z": 0.0929,
+     "w": 0.0743,
+     "d": 0.7714,
+     "y": 0.3615,
+     "h": 0.0154,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0.3243,
+     "z": 0.0786,
+     "w": 0.2568,
+     "d": 0.0929,
+     "y": 0.2577,
+     "h": 0.0231,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0.4284,
+     "z": 0.0786,
+     "w": 0.0473,
+     "d": 0.0857,
+     "y": 0.2692,
+     "h": 0.2385,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0.427,
+     "z": 0.0829,
+     "w": 0.1351,
+     "d": 0.3857,
+     "y": 0.5077,
+     "h": 0.0346,
+     "color": "dark",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.3784,
+     "z": -0.2071,
+     "w": 0.0473,
+     "d": 0.2857,
+     "y": 0.2846,
+     "h": 0.1154,
+     "color": "metal"
+    },
+    {
+     "shape": "loft",
+     "x": 0.3581,
+     "z": -0.1786,
+     "w": 0.0676,
+     "d": 0.1429,
+     "y": 0.3615,
+     "h": 0.1923,
+     "color": "dark",
+     "tx": 0.3581,
+     "tz": -0.2357,
+     "tw": 0.0676,
+     "td": 0.1429
+    },
+    {
+     "shape": "loft",
+     "x": 0.3541,
+     "z": -0.2786,
+     "w": 0.0676,
+     "d": 0.1429,
+     "y": 0.5846,
+     "h": 0.2154,
+     "color": "dark",
+     "tx": 0.3541,
+     "tz": -0.3429,
+     "tw": 0.0676,
+     "td": 0.1286
+    },
+    {
+     "shape": "loft",
+     "x": 0.0,
+     "z": -0.2214,
+     "w": 0.6757,
+     "d": 0.1571,
+     "y": 0.3462,
+     "h": 0.4615,
+     "color": "dark",
+     "tx": 0.0,
+     "tz": -0.4,
+     "tw": 0.6757,
+     "td": 0.1429,
+     "edges": true
+    },
+    {
+     "shape": "loft",
+     "x": 0.0,
+     "z": -0.4,
+     "w": 0.6757,
+     "d": 0.1429,
+     "y": 0.8077,
+     "h": 0.19,
+     "color": "dark",
+     "tx": 0.0,
+     "tz": -0.4286,
+     "tw": 0.3649,
+     "td": 0.1,
+     "edges": true
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.3286,
+     "w": 0.3784,
+     "d": 0.1,
+     "y": 0.8231,
+     "h": 0.1154,
+     "color": "body",
+     "edges": "faint"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "circle",
+     "x": 0,
+     "z": -0.0643,
+     "r": 0.46
+    },
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0.0786,
+     "w": 0.7095,
+     "d": 0.8357
+    }
+   ]
+  },
+  {
+   "id": "monitor",
+   "name": {
+    "en": "Monitor",
+    "de": "Monitor",
+    "pl": "Monitor"
+   },
+   "size": [
+    0.62,
+    0.2,
+    0.46
+   ],
+   "mount": "surface",
+   "room": [
+    "office"
+   ],
+   "tags": [
+    "monitor",
+    "screen",
+    "display",
+    "ekran"
+   ],
+   "slots": [
+    {
+     "id": "screen",
+     "name": {
+      "en": "On (sensor or switch)",
+      "de": "An (Sensor oder Schalter)",
+      "pl": "Włączony (czujnik)"
+     },
+     "domains": [
+      "binary_sensor",
+      "switch",
+      "media_player",
+      "input_boolean"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.1,
+     "w": 0.3871,
+     "d": 0.8,
+     "y": 0.0,
+     "h": 0.0261,
+     "color": "metal",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.3,
+     "w": 0.0806,
+     "d": 0.15,
+     "y": 0.0261,
+     "h": 0.4348,
+     "color": "metal",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.1,
+     "w": 0.9919,
+     "d": 0.15,
+     "y": 0.2174,
+     "h": 0.7717,
+     "color": "dark",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.015,
+     "w": 0.9597,
+     "d": 0.03,
+     "y": 0.25,
+     "h": 0.7174,
+     "color": "#5aa8ff",
+     "bind": {
+      "slot": "screen",
+      "kind": "glow"
+     }
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": -0.1,
+     "w": 0.99,
+     "d": 0.15,
+     "fill": true
+    }
+   ]
+  },
+  {
+   "id": "laptop",
+   "name": {
+    "en": "Laptop",
+    "de": "Laptop",
+    "pl": "Laptop"
+   },
+   "size": [
+    0.32,
+    0.24,
+    0.23
+   ],
+   "mount": "surface",
+   "room": [
+    "office"
+   ],
+   "tags": [
+    "laptop",
+    "macbook",
+    "notebook"
+   ],
+   "slots": [
+    {
+     "id": "screen",
+     "name": {
+      "en": "Active (sensor)",
+      "de": "Aktiv (Sensor)",
+      "pl": "Aktywny (czujnik)"
+     },
+     "domains": [
+      "binary_sensor",
+      "switch",
+      "input_boolean"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.0208,
+     "w": 0.9688,
+     "d": 0.8958,
+     "y": 0.0,
+     "h": 0.0609,
+     "color": "metal",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.125,
+     "w": 0.8438,
+     "d": 0.4583,
+     "y": 0.0609,
+     "h": 0.0087,
+     "color": "dark",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "loft",
+     "x": 0.0,
+     "z": -0.4083,
+     "w": 0.9688,
+     "d": 0.0333,
+     "y": 0.0609,
+     "h": 0.913,
+     "color": "metal",
+     "tx": 0.0,
+     "tz": -0.4667,
+     "tw": 0.9688,
+     "td": 0.0333,
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "loft",
+     "x": 0.0,
+     "z": -0.3875,
+     "w": 0.9219,
+     "d": 0.0167,
+     "y": 0.0957,
+     "h": 0.8478,
+     "color": "#5aa8ff",
+     "tx": 0.0,
+     "tz": -0.4417,
+     "tw": 0.9219,
+     "td": 0.0167,
+     "bind": {
+      "slot": "screen",
+      "kind": "glow"
+     }
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0,
+     "w": 0.97,
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "desk_lamp",
+   "name": {
+    "en": "Desk lamp with light bar",
+    "de": "Schreibtischlampe",
+    "pl": "Lampka biurkowa"
+   },
+   "size": [
+    0.16,
+    0.46,
+    0.44
+   ],
+   "mount": "surface",
+   "room": [
+    "office",
+    "bedroom"
+   ],
+   "tags": [
+    "lamp",
+    "desk lamp",
+    "xiaomi",
+    "lampka"
+   ],
+   "slots": [
+    {
+     "id": "light",
+     "name": {
+      "en": "Light",
+      "de": "Licht",
+      "pl": "Światło"
+     },
+     "domains": [
+      "light",
+      "switch"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": -0.3261,
+     "w": 0.9375,
+     "d": 0.3261,
+     "y": 0.0,
+     "h": 0.0409,
+     "color": "white",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.3261,
+     "w": 0.1,
+     "d": 0.0348,
+     "y": 0.0409,
+     "h": 0.9091,
+     "color": "white",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": -0.3261,
+     "w": 0.1875,
+     "d": 0.0652,
+     "y": 0.9205,
+     "h": 0.0682,
+     "color": "white",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.0652,
+     "w": 0.1875,
+     "d": 0.8261,
+     "y": 0.9364,
+     "h": 0.0364,
+     "color": "white",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.0978,
+     "w": 0.15,
+     "d": 0.7174,
+     "y": 0.9182,
+     "h": 0.0182,
+     "color": "#ffe2b0",
+     "bind": {
+      "slot": "light",
+      "kind": "glow"
+     }
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "circle",
+     "x": 0,
+     "z": -0.33,
+     "r": 0.45
+    },
+    {
+     "shape": "line",
+     "x1": 0,
+     "z1": -0.33,
+     "x2": 0,
+     "z2": 0.48
+    }
+   ],
+   "light": "table"
+  },
+  {
+   "id": "rgb_mat",
+   "name": {
+    "en": "Desk mat with lit rim",
+    "de": "Mauspad mit Leuchtrand",
+    "pl": "Podkładka RGB"
+   },
+   "size": [
+    0.8,
+    0.3,
+    0.012
+   ],
+   "mount": "surface",
+   "room": [
+    "office"
+   ],
+   "tags": [
+    "mousepad",
+    "desk mat",
+    "rgb",
+    "podkładka"
+   ],
+   "slots": [
+    {
+     "id": "light",
+     "name": {
+      "en": "Light",
+      "de": "Licht",
+      "pl": "Światło"
+     },
+     "domains": [
+      "light"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.0,
+     "w": 0.97,
+     "d": 0.92,
+     "y": 0.0,
+     "h": 0.3333,
+     "color": "dark",
+     "bind": {
+      "slot": "ride",
+      "kind": "ride"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.48,
+     "w": 1.0,
+     "d": 0.04,
+     "y": 0.0,
+     "h": 0.5833,
+     "color": "#40e0ff",
+     "bind": {
+      "slot": "light",
+      "kind": "glow"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": 0.48,
+     "w": 1.0,
+     "d": 0.04,
+     "y": 0.0,
+     "h": 0.5833,
+     "color": "#40e0ff",
+     "bind": {
+      "slot": "light",
+      "kind": "glow"
+     }
+    },
+    {
+     "shape": "box",
+     "x": -0.4925,
+     "z": 0.0,
+     "w": 0.015,
+     "d": 0.92,
+     "y": 0.0,
+     "h": 0.5833,
+     "color": "#40e0ff",
+     "bind": {
+      "slot": "light",
+      "kind": "glow"
+     }
+    },
+    {
+     "shape": "box",
+     "x": 0.4925,
+     "z": 0.0,
+     "w": 0.015,
+     "d": 0.92,
+     "y": 0.0,
+     "h": 0.5833,
+     "color": "#40e0ff",
+     "bind": {
+      "slot": "light",
+      "kind": "glow"
+     }
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0,
+     "w": 1,
+     "d": 1
+    }
+   ]
+  },
+  {
+   "id": "floor_uplighter",
+   "name": {
+    "en": "Floor uplighter",
+    "de": "Deckenfluter",
+    "pl": "Lampa stojąca (górna)"
+   },
+   "size": [
+    0.32,
+    0.32,
+    1.8
+   ],
+   "light": "uplight",
+   "group": "lamp",
+   "room": [
+    "living",
+    "bedroom",
+    "office"
+   ],
+   "tags": [
+    "lamp",
+    "floor lamp",
+    "uplight",
+    "lampa"
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": 0.0,
+     "w": 0.8125,
+     "d": 0.8125,
+     "y": 0.0,
+     "h": 0.0139,
+     "color": "white"
+    },
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": 0.0,
+     "w": 0.0875,
+     "d": 0.0875,
+     "y": 0.0139,
+     "h": 0.9056,
+     "color": "white"
+    },
+    {
+     "shape": "cyl",
+     "x": 0.0,
+     "z": 0.0,
+     "w": 0.1875,
+     "d": 0.1875,
+     "y": 0.8889,
+     "h": 0.0333,
+     "color": "white"
+    },
+    {
+     "shape": "loft",
+     "x": 0.0,
+     "z": 0.0,
+     "w": 0.2812,
+     "d": 0.2812,
+     "y": 0.9194,
+     "h": 0.0806,
+     "color": "#ffe6c0",
+     "tx": 0.0,
+     "tz": 0.0,
+     "tw": 0.9375,
+     "td": 0.9375,
+     "glow": true
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "circle",
+     "x": 0,
+     "z": 0,
+     "r": 0.5
+    }
+   ]
+  },
+  {
+   "id": "reading_shade",
+   "name": {
+    "en": "Reading light on a floor lamp",
+    "de": "Leselicht am Deckenfluter",
+    "pl": "Lampka do czytania (dolna)"
+   },
+   "size": [
+    0.14,
+    0.3,
+    1.27
+   ],
+   "light": "table",
+   "group": "lamp",
+   "room": [
+    "living",
+    "bedroom",
+    "office"
+   ],
+   "tags": [
+    "lamp",
+    "reading light",
+    "lampka"
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": -0.45,
+     "w": 0.3,
+     "d": 0.14,
+     "y": 0.9,
+     "h": 0.04,
+     "color": "white"
+    },
+    {
+     "shape": "loft",
+     "x": 0,
+     "z": -0.42,
+     "w": 0.12,
+     "d": 0.06,
+     "y": 0.915,
+     "h": 0.012,
+     "color": "white",
+     "tx": 0,
+     "tz": -0.05,
+     "tw": 0.12,
+     "td": 0.06
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.25,
+     "d": 0.12,
+     "y": 0.91,
+     "h": 0.03,
+     "color": "white"
+    },
+    {
+     "shape": "loft",
+     "x": 0,
+     "z": 0,
+     "w": 0.35,
+     "d": 0.17,
+     "y": 0.935,
+     "h": 0.065,
+     "color": "white",
+     "tx": 0,
+     "tz": 0,
+     "tw": 0.9,
+     "td": 0.42,
+     "edges": "faint"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.75,
+     "d": 0.35,
+     "y": 0.995,
+     "h": 0.005,
+     "color": "#ffe6c0",
+     "glow": true
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "circle",
+     "x": 0,
+     "z": 0,
+     "r": 0.45
+    },
+    {
+     "shape": "line",
+     "x1": 0,
+     "z1": -0.5,
+     "x2": 0,
+     "z2": -0.1
+    }
+   ]
+  },
+  {
+   "id": "shower_round",
+   "name": {
+    "en": "Quarter-round shower",
+    "de": "Viertelkreisdusche",
+    "pl": "Kabina prysznicowa półokrągła"
+   },
+   "size": [
+    0.9,
+    0.9,
+    2.0
+   ],
+   "group": "bath",
+   "room": [
+    "bath"
+   ],
+   "tags": [
+    "shower",
+    "prysznic",
+    "kabina"
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": -0.0048,
+     "z": -0.4512,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 5.62
+    },
+    {
+     "shape": "box",
+     "x": -0.0238,
+     "z": -0.3556,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 16.88
+    },
+    {
+     "shape": "box",
+     "x": -0.0612,
+     "z": -0.2654,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 28.12
+    },
+    {
+     "shape": "box",
+     "x": -0.1154,
+     "z": -0.1843,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 39.38
+    },
+    {
+     "shape": "box",
+     "x": -0.1843,
+     "z": -0.1154,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 50.62
+    },
+    {
+     "shape": "box",
+     "x": -0.2654,
+     "z": -0.0612,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 61.88
+    },
+    {
+     "shape": "box",
+     "x": -0.3556,
+     "z": -0.0238,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 73.12
+    },
+    {
+     "shape": "box",
+     "x": -0.4512,
+     "z": -0.0048,
+     "w": 0.9952,
+     "d": 0.2071,
+     "y": 0,
+     "h": 0.075,
+     "color": "white",
+     "rot": 84.38
+    },
+    {
+     "shape": "box",
+     "x": 0.4793,
+     "z": -0.4035,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 5.62
+    },
+    {
+     "shape": "box",
+     "x": 0.4417,
+     "z": -0.2143,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 16.88
+    },
+    {
+     "shape": "box",
+     "x": 0.4462,
+     "z": -0.4068,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 5.62
+    },
+    {
+     "shape": "box",
+     "x": 0.4098,
+     "z": -0.224,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 16.88
+    },
+    {
+     "shape": "box",
+     "x": -0.224,
+     "z": 0.4098,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 73.12
+    },
+    {
+     "shape": "box",
+     "x": -0.4068,
+     "z": 0.4462,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 84.38
+    },
+    {
+     "shape": "box",
+     "x": -0.2143,
+     "z": 0.4417,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 73.12
+    },
+    {
+     "shape": "box",
+     "x": -0.4035,
+     "z": 0.4793,
+     "w": 0.0133,
+     "d": 0.196,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "glass",
+     "edges": "glow",
+     "rot": 84.38
+    },
+    {
+     "shape": "box",
+     "x": -0.48,
+     "z": 0.0,
+     "w": 0.03,
+     "d": 1.0,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0.0,
+     "z": -0.48,
+     "w": 1.0,
+     "d": 0.03,
+     "y": 0.075,
+     "h": 0.9,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": -0.2,
+     "z": -0.47,
+     "w": 0.2,
+     "d": 0.03,
+     "y": 0.5,
+     "h": 0.02,
+     "color": "metal"
+    },
+    {
+     "shape": "cyl",
+     "x": -0.25,
+     "z": -0.44,
+     "w": 0.03,
+     "d": 0.03,
+     "y": 0.5,
+     "h": 0.45,
+     "color": "metal"
+    },
+    {
+     "shape": "cyl",
+     "x": -0.25,
+     "z": -0.38,
+     "w": 0.12,
+     "d": 0.12,
+     "y": 0.94,
+     "h": 0.015,
+     "color": "metal"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "line",
+     "x1": -0.5,
+     "z1": -0.5,
+     "x2": 0.5,
+     "z2": -0.5
+    },
+    {
+     "shape": "line",
+     "x1": -0.5,
+     "z1": -0.5,
+     "x2": -0.5,
+     "z2": 0.5
+    },
+    {
+     "shape": "line",
+     "x1": 0.5,
+     "z1": -0.5,
+     "x2": 0.466,
+     "z2": -0.241
+    },
+    {
+     "shape": "line",
+     "x1": 0.466,
+     "z1": -0.241,
+     "x2": 0.366,
+     "z2": -0.0
+    },
+    {
+     "shape": "line",
+     "x1": 0.366,
+     "z1": -0.0,
+     "x2": 0.207,
+     "z2": 0.207
+    },
+    {
+     "shape": "line",
+     "x1": 0.207,
+     "z1": 0.207,
+     "x2": 0.0,
+     "z2": 0.366
+    },
+    {
+     "shape": "line",
+     "x1": 0.0,
+     "z1": 0.366,
+     "x2": -0.241,
+     "z2": 0.466
+    },
+    {
+     "shape": "line",
+     "x1": -0.241,
+     "z1": 0.466,
+     "x2": -0.5,
+     "z2": 0.5
+    }
+   ]
+  },
+  {
+   "id": "air_purifier",
+   "name": {
+    "en": "Air purifier (round tower)",
+    "de": "Luftreiniger (rund)",
+    "pl": "Oczyszczacz powietrza"
+   },
+   "size": [
+    0.27,
+    0.27,
+    0.64
+   ],
+   "group": "appliance",
+   "room": [
+    "bedroom",
+    "living",
+    "office"
+   ],
+   "tags": [
+    "air purifier",
+    "philips",
+    "oczyszczacz"
+   ],
+   "electric": true,
+   "slots": [
+    {
+     "id": "fan",
+     "name": {
+      "en": "Purifier",
+      "de": "Luftreiniger",
+      "pl": "Oczyszczacz"
+     },
+     "domains": [
+      "fan",
+      "switch"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 1,
+     "d": 1,
+     "y": 0,
+     "h": 0.9,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.97,
+     "d": 0.97,
+     "y": 0.9,
+     "h": 0.09,
+     "color": "metal"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.8,
+     "d": 0.8,
+     "y": 0.99,
+     "h": 0.01,
+     "color": "dark"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.86,
+     "d": 0.86,
+     "y": 0.985,
+     "h": 0.012,
+     "color": "accent",
+     "glow": true,
+     "bind": {
+      "slot": "fan",
+      "kind": "glow"
+     }
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "circle",
+     "x": 0,
+     "z": 0,
+     "r": 0.5
+    }
+   ]
+  },
+  {
+   "id": "curtains",
+   "name": {
+    "en": "Curtains (gathered)",
+    "de": "Gardinen (zusammengerafft)",
+    "pl": "Zasłony"
+   },
+   "size": [
+    2.0,
+    0.1,
+    2.55
+   ],
+   "group": "deco",
+   "room": [
+    "bedroom",
+    "living"
+   ],
+   "tags": [
+    "curtain",
+    "zasłona",
+    "firana"
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "axis": "x",
+     "x": 0,
+     "z": 0,
+     "w": 1.0,
+     "d": 0.25,
+     "y": 0.975,
+     "h": 0.012,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": -0.455,
+     "z": -0.05,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": -0.41,
+     "z": 0.1,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": -0.365,
+     "z": -0.05,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": -0.32,
+     "z": 0.1,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.455,
+     "z": -0.05,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.41,
+     "z": 0.1,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.365,
+     "z": -0.05,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.32,
+     "z": 0.1,
+     "w": 0.05,
+     "d": 0.6,
+     "y": 0.02,
+     "h": 0.95,
+     "color": "fabric",
+     "edges": "faint"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "line",
+     "x1": -0.5,
+     "z1": 0,
+     "x2": 0.5,
+     "z2": 0
+    }
+   ]
+  },
+  {
+   "id": "console_half",
+   "name": {
+    "en": "Half-round console table",
+    "de": "Halbrunder Konsolentisch",
+    "pl": "Stolik półokrągły"
+   },
+   "size": [
+    0.6,
+    0.32,
+    0.78
+   ],
+   "group": "table",
+   "room": [
+    "hall",
+    "living"
+   ],
+   "tags": [
+    "console",
+    "table",
+    "stolik"
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0.2405,
+     "z": -0.4043,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 11.25
+    },
+    {
+     "shape": "box",
+     "x": 0.2039,
+     "z": -0.2276,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 33.75
+    },
+    {
+     "shape": "box",
+     "x": 0.1362,
+     "z": -0.0923,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 56.25
+    },
+    {
+     "shape": "box",
+     "x": 0.0478,
+     "z": -0.019,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 78.75
+    },
+    {
+     "shape": "box",
+     "x": -0.0478,
+     "z": -0.019,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 101.25
+    },
+    {
+     "shape": "box",
+     "x": -0.1362,
+     "z": -0.0923,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 123.75
+    },
+    {
+     "shape": "box",
+     "x": -0.2039,
+     "z": -0.2276,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 146.25
+    },
+    {
+     "shape": "box",
+     "x": -0.2405,
+     "z": -0.4043,
+     "w": 0.4904,
+     "d": 0.397,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "white",
+     "rot": 168.75
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.3,
+     "w": 0.7,
+     "d": 0.35,
+     "y": 0.8,
+     "h": 0.15,
+     "color": "white",
+     "edges": true
+    },
+    {
+     "shape": "box",
+     "x": -0.42,
+     "z": -0.42,
+     "w": 0.05,
+     "d": 0.1,
+     "y": 0,
+     "h": 0.95,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0.42,
+     "z": -0.42,
+     "w": 0.05,
+     "d": 0.1,
+     "y": 0,
+     "h": 0.95,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.3,
+     "w": 0.05,
+     "d": 0.1,
+     "y": 0,
+     "h": 0.95,
+     "color": "white"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "line",
+     "x1": -0.5,
+     "z1": -0.5,
+     "x2": 0.5,
+     "z2": -0.5
+    },
+    {
+     "shape": "line",
+     "x1": 0.5,
+     "z1": -0.5,
+     "x2": 0.433,
+     "z2": -0.0
+    },
+    {
+     "shape": "line",
+     "x1": 0.433,
+     "z1": -0.0,
+     "x2": 0.25,
+     "z2": 0.366
+    },
+    {
+     "shape": "line",
+     "x1": 0.25,
+     "z1": 0.366,
+     "x2": 0.0,
+     "z2": 0.5
+    },
+    {
+     "shape": "line",
+     "x1": 0.0,
+     "z1": 0.5,
+     "x2": -0.25,
+     "z2": 0.366
+    },
+    {
+     "shape": "line",
+     "x1": -0.25,
+     "z1": 0.366,
+     "x2": -0.433,
+     "z2": -0.0
+    },
+    {
+     "shape": "line",
+     "x1": -0.433,
+     "z1": -0.0,
+     "x2": -0.5,
+     "z2": -0.5
+    }
+   ]
+  },
+  {
+   "id": "drying_rack",
+   "name": {
+    "en": "Clothes drying rack with clothes",
+    "de": "Wäscheständer mit Kleidung",
+    "pl": "Suszarka z ubraniami"
+   },
+   "size": [
+    1.3,
+    0.6,
+    1.0
+   ],
+   "group": "household",
+   "room": [
+    "hall",
+    "utility",
+    "bath"
+   ],
+   "tags": [
+    "drying rack",
+    "clothes",
+    "suszarka",
+    "ubrania"
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.3,
+     "w": 1,
+     "d": 0.03,
+     "y": 0.95,
+     "h": 0.02,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.3,
+     "w": 1,
+     "d": 0.03,
+     "y": 0.95,
+     "h": 0.02,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.48,
+     "w": 1,
+     "d": 0.03,
+     "y": 0.72,
+     "h": 0.02,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.48,
+     "w": 1,
+     "d": 0.03,
+     "y": 0.72,
+     "h": 0.02,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": -0.48,
+     "z": -0.3,
+     "w": 0.02,
+     "d": 0.03,
+     "y": 0,
+     "h": 0.95,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": -0.48,
+     "z": 0.3,
+     "w": 0.02,
+     "d": 0.03,
+     "y": 0,
+     "h": 0.95,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0.48,
+     "z": -0.3,
+     "w": 0.02,
+     "d": 0.03,
+     "y": 0,
+     "h": 0.95,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0.48,
+     "z": 0.3,
+     "w": 0.02,
+     "d": 0.03,
+     "y": 0,
+     "h": 0.95,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": -0.4,
+     "z": 0.3,
+     "w": 0.12,
+     "d": 0.05,
+     "y": 0.45,
+     "h": 0.5,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": -0.24,
+     "z": -0.3,
+     "w": 0.12,
+     "d": 0.05,
+     "y": 0.45,
+     "h": 0.5,
+     "color": "fabric"
+    },
+    {
+     "shape": "box",
+     "x": -0.08,
+     "z": 0.3,
+     "w": 0.12,
+     "d": 0.05,
+     "y": 0.45,
+     "h": 0.5,
+     "color": "cushion"
+    },
+    {
+     "shape": "box",
+     "x": 0.08,
+     "z": -0.3,
+     "w": 0.12,
+     "d": 0.05,
+     "y": 0.45,
+     "h": 0.5,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0.24,
+     "z": 0.3,
+     "w": 0.12,
+     "d": 0.05,
+     "y": 0.45,
+     "h": 0.5,
+     "color": "fabric"
+    },
+    {
+     "shape": "box",
+     "x": 0.4,
+     "z": -0.3,
+     "w": 0.12,
+     "d": 0.05,
+     "y": 0.45,
+     "h": 0.5,
+     "color": "white"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0,
+     "w": 1,
+     "d": 1
+    }
+   ]
+  }
+ ]
 }

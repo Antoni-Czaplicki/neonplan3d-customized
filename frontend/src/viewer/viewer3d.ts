@@ -2963,11 +2963,12 @@ export class FloorplanViewer {
   }
 
   private packLightAt(d: DeviceMarker): [number, number, number] | null {
-    if (d.lamp !== "wall" || !d.pack) return null;
+    // fork: a table lamp from a pack (a desk lamp, a reading light on an arm) shines from its glowing parts too
+    if ((d.lamp !== "wall" && d.lamp !== "table") || !d.pack) return null;
     const item = packItem(d.pack);
     if (!item) return null;
-    const [w, dd, h] = d.size ?? LAMP_SIZE.wall;
-    return packGlowCentre(item, { x: d.x, z: d.z, rotation: d.rotation ?? 0, w, d: dd, h, mirror: d.mirror }, d.base ?? 0);
+    const [w, dd, h] = d.size ?? LAMP_SIZE[d.lamp];
+    return packGlowCentre(item, { x: d.x, z: d.z, rotation: d.rotation ?? 0, w, d: dd, h, mirror: d.mirror }, (d.base ?? 0) + this.lampLift(d));
   }
 
   /** Light sources of the lights that are on, with the height and characteristic of their lamp. */
@@ -2999,7 +3000,8 @@ export class FloorplanViewer {
         garden: [base + h, "up"],
       };
       const [y0, kind] = d.lamp ? kinds[d.lamp] : [d.y, "omni" as LightKind];
-      const y = d.lightY ?? y0;
+      // fork: a lamp on a standing desk shines from where the desk carried it
+      const y = (d.lightY ?? y0) + this.lampLift(d);
       const color = glow.color;
       if (d.lamp === "strip") {
         // a strip lights along its length: three sources spread over it; standing upright they climb,
@@ -4284,7 +4286,8 @@ export class FloorplanViewer {
       if (HANGING.has(d.lamp) && this.wallMode === "cut" && (d.top ?? H) > Math.min(fv.floor.cut_height, H)) continue;
       const Ht = d.top ?? H;
       const [w, dd, h] = d.size ?? LAMP_SIZE[d.lamp];
-      const base = d.base ?? 0;
+      // fork: carried up with the surface it stands on
+      const base = (d.base ?? 0) + this.lampLift(d);
       const ang = (d.rotation ?? 0) * DEG;
       const y = {
         ceiling: Ht - 0.07,
@@ -4320,7 +4323,7 @@ export class FloorplanViewer {
             hc.push(...glow.color.map((c) => c * glow.level * 0.7 * 0.6));
           } else push(d.x + Math.cos(ang) * w * t, d.z + Math.sin(ang) * w * t, 0.6);
         }
-      else if (d.lamp === "wall") {
+      else if (d.lamp === "wall" || (d.lamp === "table" && this.packLightAt(d))) {
         const at = this.packLightAt(d);
         if (at) {
           hp.push(...at);
@@ -5897,6 +5900,19 @@ export class FloorplanViewer {
     return null;
   }
 
+  /** fork: how far a lamp standing on a rising surface (a desk lamp on a standing desk) is carried up, in metres. */
+  private lampLift(d: DeviceMarker): number {
+    if (!d.furnitureId || !this.packLive.size) return 0;
+    const fv = this.floorMap.get(d.floorId);
+    const f = fv?.floor.furniture.find((m) => m.id === d.furnitureId);
+    if (!fv || !f || packItem(f.type)?.mount !== "surface") return 0;
+    const key = this.rideSupport(fv.floor, f);
+    const l = key ? this.packLive.get(key) : undefined;
+    if (!l || l.bind.kind !== "lift") return 0;
+    const v = Number.isNaN(l.target) ? l.value : l.target;
+    return Number.isNaN(v) ? 0 : Math.max(0, Math.min(1, v)) * (l.bind.amount ?? 0.5) * l.height;
+  }
+
   /** A live part at its value: turned open, slid out, filled, tinted. */
   private poseLive(l: { inner: Group; mesh: Mesh; mat: MeshBasicMaterial | null; bind: PartBind; depth: number; height: number; rest: number; value: number; tint?: number | null }, now: number): void {
     const b = l.bind;
@@ -5982,6 +5998,12 @@ export class FloorplanViewer {
         const step = dt * 1.6;
         l.value = Math.abs(l.target - l.value) <= step || l.bind.kind === "blink" ? l.target : l.value + Math.sign(l.target - l.value) * step;
         moving = true;
+        // fork: a surface that rose or sank carries its lamps: their halos and light follow once it stops
+        if (l.bind.kind === "lift" && l.value === l.target) {
+          fv.glowSig = "";
+          this.buildGlow(fv);
+          this.buildHalos(fv);
+        }
       }
       if (l.bind.kind === "blink" && l.value < -0.5) moving = true;
       this.poseLive(l, now);
