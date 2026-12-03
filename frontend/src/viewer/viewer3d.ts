@@ -6812,11 +6812,12 @@ function makePatternTexture(): CanvasTexture {
   // fork: herringbone parquet: zigzag strips 0.25 m wide of 45° blocks about 9 cm wide
   tile(3, 0, (ox, oy) => {
     const c = T / 4;
+    // strips run along x (across the plan's width), the blocks zigzag down them
     for (let k = 0; k < 4; k++) {
-      const x0 = ox + k * c;
-      line(x0 + 0.75, oy, x0 + 0.75, oy + T, 0.08);
+      const y0 = oy + k * c;
+      line(ox, y0 + 0.75, ox + T, y0 + 0.75, 0.08);
       const dir = k % 2 ? -1 : 1;
-      for (let y = -c; y <= T + c; y += T / 8) line(x0, oy + y, x0 + c, oy + y + dir * c, 0.07);
+      for (let x = -c; x <= T + c; x += T / 8) line(ox + x, y0, ox + x + dir * c, y0 + c, 0.07);
     }
   });
   // carpet: plain (also used for slab sides)

@@ -4,7 +4,7 @@
  "id": "antek.bath",
  "name": "Antek's flat, more pieces",
  "publisher": "Antek",
- "release": 13,
+ "release": 14,
  "description": "Pieces of one flat: a quarter-round shower, a wall-hung WC on its ledge, a vanity, a round mirror, a towel ladder, a half-round console, an air purifier, a floor lamp with a reading arm, a gas cooker and a chimney hood.",
  "items": [
   {
@@ -1477,14 +1477,14 @@
   {
    "id": "air_purifier",
    "name": {
-    "en": "Air purifier (round tower)",
-    "de": "Luftreiniger (rund)",
-    "pl": "Oczyszczacz powietrza"
+    "en": "Air purifier (Philips 3000i tower)",
+    "de": "Luftreiniger (Philips 3000i)",
+    "pl": "Oczyszczacz powietrza (Philips 3000i)"
    },
    "size": [
-    0.27,
-    0.27,
-    0.64
+    0.3,
+    0.3,
+    0.735
    ],
    "group": "appliance",
    "room": [
@@ -1520,7 +1520,7 @@
      "w": 1,
      "d": 1,
      "y": 0,
-     "h": 0.93,
+     "h": 0.02,
      "color": "white",
      "edges": "faint"
     },
@@ -1528,10 +1528,113 @@
      "shape": "cyl",
      "x": 0,
      "z": 0,
-     "w": 1,
-     "d": 1,
-     "y": 0.93,
-     "h": 0.04,
+     "w": 0.92,
+     "d": 0.92,
+     "y": 0.02,
+     "h": 0.945,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.44,
+     "w": 0.6,
+     "d": 0.08,
+     "y": 0.035,
+     "h": 0.89,
+     "color": "metal",
+     "edges": "faint"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.86,
+     "d": 0.86,
+     "y": 0.965,
+     "h": 0.01,
+     "color": "metal",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.33,
+     "w": 0.513,
+     "d": 0.025,
+     "y": 0.975,
+     "h": 0.007,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.22,
+     "w": 0.687,
+     "d": 0.025,
+     "y": 0.975,
+     "h": 0.007,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.11,
+     "w": 0.773,
+     "d": 0.025,
+     "y": 0.975,
+     "h": 0.007,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.0,
+     "w": 0.8,
+     "d": 0.025,
+     "y": 0.975,
+     "h": 0.007,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.11,
+     "w": 0.773,
+     "d": 0.025,
+     "y": 0.975,
+     "h": 0.007,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.22,
+     "w": 0.687,
+     "d": 0.025,
+     "y": 0.975,
+     "h": 0.007,
+     "color": "dark"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.33,
+     "w": 0.513,
+     "d": 0.025,
+     "y": 0.975,
+     "h": 0.007,
+     "color": "dark"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.44,
+     "d": 0.44,
+     "y": 0.982,
+     "h": 0.008,
      "color": "accent",
      "glow": true,
      "bind": {
@@ -1543,33 +1646,12 @@
      "shape": "cyl",
      "x": 0,
      "z": 0,
-     "w": 0.86,
-     "d": 0.86,
-     "y": 0.97,
-     "h": 0.01,
-     "color": "metal",
-     "edges": "faint"
-    },
-    {
-     "shape": "cyl",
-     "x": 0,
-     "z": 0,
-     "w": 0.34,
-     "d": 0.34,
-     "y": 0.98,
+     "w": 0.36,
+     "d": 0.36,
+     "y": 0.99,
      "h": 0.01,
      "color": "dark",
      "edges": "faint"
-    },
-    {
-     "shape": "cyl",
-     "x": 0,
-     "z": 0,
-     "w": 0.12,
-     "d": 0.12,
-     "y": 0.99,
-     "h": 0.01,
-     "color": "white"
     }
    ],
    "symbol": [
