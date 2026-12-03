@@ -31,7 +31,7 @@ export { FloorMap, WalkCamera, type WalkState } from "./walk.ts";
 export const funLib = { Group, Mesh, MeshBasicMaterial, CanvasTexture, Color, PlaneGeometry, BufferGeometry: Geometry, Float32BufferAttribute, DoubleSide };
 
 export type { PipeTube };
-import { groundUnder, isCooktopZone, mountBase, packItem, packMotion, packSpinAxis, setPacks, type FurniturePack } from "../packs.ts";
+import { groundUnder, isCooktopZone, mountBase, packItem, packMotion, packSpinAxis, setPacks, setPlanItems, type FurniturePack } from "../packs.ts";
 import { withVehicles } from "../parking.ts";
 import { buildRoof, type RoofGeometry, type RoofWindowState } from "./roof.ts";
 import { SunFx } from "./sun-fx.ts";
@@ -546,6 +546,8 @@ export function isLowEnd(): boolean {
 
 /** This browser turned the view too slowly once on "Auto" (#952); also kept here when storage is blocked. */
 let slowHere = false;
+/** Viewers made so far: each tells the items of its own plan apart (see setPlanItems). */
+let viewers = 0;
 function measuredSlow(): boolean {
   if (slowHere) return true;
   try {
@@ -974,10 +976,14 @@ export class FloorplanViewer {
     }
   }
 
+  private readonly planSource = `v${++viewers}`;
+
   setBuilding(building: Building): void {
     const first = this.building === null;
     this.lastWake = performance.now();
     this.building = building;
+    // this bundle's own copy of the items the plan carries itself
+    setPlanItems(this.planSource, building.settings.items);
     this.controls.rightClickBack = !!building.settings.right_click_back;
     this.placeRealSky();
     // this bundle's own copy of the ground (outdoor areas, earth around cellars)
@@ -2647,6 +2653,7 @@ export class FloorplanViewer {
   }
 
   dispose(): void {
+    setPlanItems(this.planSource, null);
     this.sky.dispose();
     this.projections.dispose();
     this.disposed = true;
@@ -3546,7 +3553,7 @@ export class FloorplanViewer {
         const snow = roofSnowGeometry(mine, geo.floor.elevation + geo.base, sectionCount > 1 ? [...faces.values()] : []);
         if (snow) {
           this.snowMat ??= new MeshBasicMaterial({ color: 0xf1f5ff, transparent: true, side: DoubleSide, forceSinglePass: true, depthWrite: false });
-          this.snowMat.opacity = 0.85 * this.roofSnow;
+          this.snowMat.opacity = 0.85 * this.roofSnow * this.roofShown();
           const mesh = new Mesh(snow, this.snowMat);
           // under the living solar overlay (render order 9): the modules and their figures stay readable in the snow (#1031)
           mesh.renderOrder = 8;
@@ -3556,7 +3563,8 @@ export class FloorplanViewer {
       // winter: the fairy lights along the eaves of this part, riding with it
       if (this.roofLights !== "off") {
         const mine = [...faces.values()].filter((face) => (face.section ? geo.sections?.includes(face.section) : geo === geos[0]));
-        const bulbs = roofLightPoints(mine, geo.floor.elevation + geo.base, this.roofLights === "color", this.roofOutline);
+        const all = [...faces.values()];
+        const bulbs = roofLightPoints(mine, geo.floor.elevation + geo.base, this.roofLights === "color", this.roofOutline, all.filter((face) => !mine.includes(face)));
         if (bulbs) {
           const g = new BufferGeometry();
           g.setAttribute("position", new Float32BufferAttribute(bulbs.positions, 3));
@@ -3564,6 +3572,7 @@ export class FloorplanViewer {
           this.lightsMat ??= new PointsMaterial({ size: 0.24, vertexColors: true, sizeAttenuation: true, map: dotTexture(), alphaTest: 0.35, transparent: true });
           // a soft glow round each bulb, added over what lies behind
           this.lightsHalo ??= new PointsMaterial({ size: 0.8, vertexColors: true, transparent: true, opacity: 0.4, depthWrite: false, blending: AdditiveBlending, sizeAttenuation: true, map: dotTexture() });
+          this.fadeRoofLights();
           const pts = new Points(g, this.lightsMat);
           const halo = new Points(g, this.lightsHalo);
           pts.renderOrder = 10;
@@ -3679,7 +3688,29 @@ export class FloorplanViewer {
     roof.glass.opacity = this.roofO * 0.28;
     roof.roofWinGlass.opacity = this.roofO * 0.35;
     roof.live.opacity = this.roofO;
+    // the snow and the fairy lights on it go with the roof: close to the house the roof fades, and they stayed
+    // hanging in the air in its shape (#1315)
+    if (this.snowMat) this.snowMat.opacity = 0.85 * this.roofSnow * this.roofShown();
+    this.fadeRoofLights();
     return this.roofO !== before && this.roofO !== target;
+  }
+
+  /** How much of the roof shows (0 faded … 1 fully there). */
+  private roofShown(): number {
+    return Math.max(0, Math.min(1, this.roofO / ROOF_OPACITY));
+  }
+
+  /** The fairy lights as visible as the roof they hang on (gone with it). */
+  private fadeRoofLights(): void {
+    const k = this.roofShown();
+    if (this.lightsMat) {
+      this.lightsMat.opacity = k;
+      this.lightsMat.visible = k > 0.05;
+    }
+    if (this.lightsHalo) {
+      this.lightsHalo.opacity = 0.4 * k;
+      this.lightsHalo.visible = k > 0.05;
+    }
   }
 
   /**
@@ -7126,6 +7157,8 @@ function makeGroundTexture(): CanvasTexture {
 }
 
 export { furnitureFront, furniturePreview, type FrontPicture, type PreviewItem } from "./preview.ts";
+// the pictures above know a plan's own items only when told (the editor's wall view)
+export { setPlanItems };
 
 export function createViewer(host: HTMLElement, options?: ViewerOptions): FloorplanViewer {
   return new FloorplanViewer(host, options);

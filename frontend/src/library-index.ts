@@ -10,6 +10,8 @@ import { isElectric, packItemName, packName, packType, type FurniturePack, type 
 
 /** What an item is; the library's sections, in this order. */
 export const KINDS = [
+  // furniture the user built (a module's workshop) comes first
+  "mine",
   "sofa",
   "seating",
   "table",
@@ -70,6 +72,9 @@ export interface LibraryEntry {
   variant: string | null;
   /** An item of a pack not owned yet, from the shop's previews: its picture, price and shop page (shown with a lock). */
   locked?: LockedInfo;
+  /** An entry a module offers: a tap runs this instead of placing `type`; `pic` is the type its picture shows. */
+  run?: () => void;
+  pic?: string;
 }
 
 export interface LockedInfo {
@@ -227,6 +232,8 @@ const PACK_ROOMS: Record<string, Room[]> = {
   utility: ["utility"],
   cinema: ["living", "hobby"],
   fitness: ["hobby"],
+  hobby: ["hobby", "living", "office"],
+  workshop: ["garage", "utility"],
   stairs: ["hall"],
   vehicles: ["garage"],
   pets: [],
@@ -383,6 +390,7 @@ const OUTDOOR_ROOMS = new Set<Room>(["garden"]);
 
 /** Everyday words (German and English) that find a kind: "Lampe" finds the lights, "Schrank" the cabinets. */
 const KIND_WORDS: Record<Kind, string> = {
+  mine: "meine eigene werkstatt mine own workshop",
   sofa: "sofa couch",
   seating: "stuhl sessel hocker bank sitz chair stool bench seat",
   table: "tisch table",

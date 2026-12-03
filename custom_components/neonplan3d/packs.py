@@ -66,7 +66,7 @@ _METRES = vol.All(vol.Coerce(float), vol.Range(min=0.01, max=10))
 # and height of the item height. A cylinder's diameter is the smaller of w and d.
 PART_SCHEMA = vol.Schema(
     {
-        vol.Required("shape"): vol.In(["box", "cyl", "loft"]),
+        vol.Required("shape"): vol.In(["box", "cyl", "loft", "poly"]),
         vol.Required("x"): _FRACTION,
         vol.Required("z"): _FRACTION,
         vol.Required("w"): _SPAN,
@@ -89,8 +89,13 @@ PART_SCHEMA = vol.Schema(
         vol.Optional("tz"): _FRACTION,
         vol.Optional("tw"): _SPAN,
         vol.Optional("td"): _SPAN,
-        # cylinder axis: upright (default) or lying along x or z (wheels, rollers)
+        # cylinder axis: upright (default) or lying along x or z (wheels, rollers); a poly is pushed along it
         vol.Optional("axis"): vol.In(["x", "y", "z"]),
+        # poly (4.0.7): its outline in the part's own box, 3 to 24 points in fractions of it (a winder's wedge, a
+        # stringer's side view); an older NeonPlan draws the box
+        vol.Optional("pts"): vol.All(
+            [vol.All(vol.ExactSequence([_FRACTION, _FRACTION]), vol.Coerce(list))], vol.Length(min=3, max=24)
+        ),
         # turn of the part around its own centre (degrees around the vertical axis): spiral steps, diagonals
         vol.Optional("rot"): vol.All(vol.Coerce(float), vol.Range(min=-360, max=360)),
         # free sizes (1.23): the measures that stay when the item is resized ("w", "d", "h" or several): legs,
@@ -129,7 +134,17 @@ SYMBOL_SCHEMA = vol.Any(
         }
     ),
     vol.Schema({vol.Required("shape"): "circle", "x": _FRACTION, "z": _FRACTION, "r": _SPAN}),
-    vol.Schema({vol.Required("shape"): "line", "x1": _FRACTION, "z1": _FRACTION, "x2": _FRACTION, "z2": _FRACTION}),
+    # strong: drawn like the arrow of a built-in stair (a walking line)
+    vol.Schema(
+        {
+            vol.Required("shape"): "line",
+            "x1": _FRACTION,
+            "z1": _FRACTION,
+            "x2": _FRACTION,
+            "z2": _FRACTION,
+            vol.Optional("strong"): bool,
+        }
+    ),
 )
 
 ITEM_SCHEMA = vol.Schema(
@@ -192,6 +207,21 @@ ITEM_SCHEMA = vol.Schema(
             ],
             vol.Length(max=8),
         ),
+    }
+)
+
+# Items a plan carries itself (made by a module, kept in the plan's settings and drawn like pack items on every
+# device): the same format with limits of their own - such an item may be made of more parts - and with the openings
+# it cuts into the floor above (convex polygons, metres from the item's centre) instead of its parts' footprints
+MAX_PLAN_ITEMS = 80
+_HOLE_POINT = vol.All([vol.All(vol.Coerce(float), vol.Range(min=-25, max=25))], vol.Length(min=2, max=2))
+PLAN_ITEM_SCHEMA = ITEM_SCHEMA.extend(
+    {
+        vol.Required("parts"): vol.All([PART_SCHEMA], vol.Length(min=1, max=400)),
+        vol.Optional("symbol"): vol.All([SYMBOL_SCHEMA], vol.Length(max=160)),
+        vol.Optional("holes"): vol.All([vol.All([_HOLE_POINT], vol.Length(min=3, max=16))], vol.Length(max=32)),
+        # its size is set by the module that made it: the editor does not let it be resized
+        vol.Optional("fixed_size"): bool,
     }
 )
 
