@@ -1125,7 +1125,7 @@ export function fridgeDoors(hass: HomeAssistant, floors: readonly Floor[]): Map<
     return s === "on" || s === "open";
   };
   const out = new Map<string, { left: boolean; right: boolean }>();
-  for (const floor of floors) for (const f of floor.furniture) if (f.type === "fridge_smart") out.set(f.id, { left: open(f.door_left), right: open(f.door_right) });
+  for (const floor of floors) for (const f of floor.furniture) if (f.type === "fridge_smart" || (f.type === "fridge" && [f.door_left, f.door_right].some((x) => !!x && x !== "none"))) out.set(f.id, { left: open(f.door_left), right: open(f.door_right) });
   return out;
 }
 /** Name hints for picking a lamp's light (a light that fits the name wins, otherwise any free one). */

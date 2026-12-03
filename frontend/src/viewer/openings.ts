@@ -281,7 +281,9 @@ export function buildOpeningParts(infos: readonly OpeningInfo[], states: Readonl
       const style = openingStyle(info.opening, info.exterior);
       const front = isFrontDoor(style);
       const s = info.opening.swing === "out" ? -1 : 1;
-      const face = s > 0 ? info.faceRoom : -info.faceOut;
+      const thick = front ? 0.06 : 0.04;
+      // fork: a leaf hung on the other face of a thick wall still opens to the same side, through the reveal
+      const face = info.opening.leaf_far ? (s > 0 ? -info.faceOut : info.faceRoom) + s * thick : s > 0 ? info.faceRoom : -info.faceOut;
       const two = info.opening.leaves === 2;
       // fixed glass beside the leaf (one sidelight opposite the hinge, or one on each side)
       let x0 = 0.02;
@@ -304,7 +306,6 @@ export function buildOpeningParts(infos: readonly OpeningInfo[], states: Readonl
         x1 = lights.x1;
       }
       const lw = two ? (x1 - x0) / 2 - 0.004 : x1 - x0;
-      const thick = front ? 0.06 : 0.04;
       if (front) {
         // threshold across the wall, and a small light over the door outside
         splitBox(frames, tf, 0.02, W - 0.02, -info.faceOut - 0.02, info.faceRoom, 0, 0.02, new Color(OP.SILL), frameTop, cut, bucket);

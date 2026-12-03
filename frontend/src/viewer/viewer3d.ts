@@ -20,7 +20,7 @@ import { makeFoldable, type FoldMasks } from "./fold.ts";
 import { CameraProjections, PROJECTION_LAYER, type ProjectionSurface, type ProjectorPose } from "./projection.ts";
 import { pushPackLive } from "./furniture.ts";
 import { bindTint, bindValue, hasLiveParts, liftKey, liveGroups, slotEntity, type PartBind } from "../live-parts.ts";
-import { MIN_SIZE, packGlowCentre, packGlowCentres, pushAwning, pushCameraModel, pushPackGlow, pushPackRobot, pushPackLamp, pushPackMotion, pushPackSpin, screenRect, screenPictureSize, pushFridgeDoors, setLightLook, hasFixedColors } from "./furniture.ts";
+import { MIN_SIZE, packGlowCentre, packGlowCentres, pushAwning, pushCameraModel, pushPackGlow, pushPackRobot, pushPackLamp, pushPackMotion, pushPackSpin, screenRect, screenPictureSize, pushFridgeDoors, pushFridgeStackDoors, fridgeLive, setLightLook, hasFixedColors } from "./furniture.ts";
 import { pushPipeTube, type PipeTube } from "./pipes.ts";
 import { pushGate } from "./outdoor.ts";
 import { pinKey } from "./pin-key.ts";
@@ -2550,8 +2550,10 @@ export class FloorplanViewer {
     this.usePalette();
     const buf = new GeoBuffer();
     for (const f of fv.floor.furniture) {
-      if (f.type !== "fridge_smart") continue;
       const st = this.fridges.get(f.id);
+      // fork: a fridge-freezer with door sensors: fridge door above, freezer door below
+      if (fridgeLive(f)) pushFridgeStackDoors(buf, f, mountBase(fv.floor, f), st?.l ?? 0, st?.r ?? 0);
+      if (f.type !== "fridge_smart") continue;
       pushFridgeDoors(buf, f, mountBase(fv.floor, f), st?.l ?? 0, st?.r ?? 0);
     }
     // awnings ride in the same mesh: they run out and in with their cover

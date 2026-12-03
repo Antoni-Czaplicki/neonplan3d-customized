@@ -148,6 +148,8 @@ export interface Opening {
    * null (default) = as before: half open (about 43°) without a sensor, fully open (about 86°) with one.
    */
   open_angle?: number | null;
+  /** fork: the leaf hangs on the far face of the wall and opens through the reveal (a door in a thick wall). */
+  leaf_far?: boolean;
   /** The contact sensors report the other way round (on = closed, #329). */
   contact_invert?: boolean;
   /** Windows: no rain warning for this one (it may stay open in the rain, under a canopy, D328). */

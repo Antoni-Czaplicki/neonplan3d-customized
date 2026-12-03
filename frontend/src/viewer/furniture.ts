@@ -454,7 +454,20 @@ function worktop(): number {
   return finish?.woodTop ?? C.whiteTop;
 }
 
-function fridge(b: Builder, w: number, d: number, h: number): void {
+/** fork: share of a fridge-freezer's height under the split between freezer (below) and fridge (above). */
+export const FRIDGE_SPLIT = 0.36;
+
+/** Whether a plain fridge has a door sensor: its doors are then drawn apart and swing open with them. */
+export const fridgeLive = (f: Pick<Furniture, "type" | "door_left" | "door_right">): boolean =>
+  f.type === "fridge" && [f.door_left, f.door_right].some((x) => !!x && x !== "none");
+
+function fridge(b: Builder, w: number, d: number, h: number, live = false): void {
+  if (live) {
+    // fork: the doors are drawn on their own (they swing with their sensors), the cabinet stops behind them
+    b.box(-w / 2, w / 2, 0, h, -d / 2, d / 2 - FRIDGE_DOOR, C.white, C.whiteTop, EDGE_FURN);
+    b.box(-w / 2 + 0.02, w / 2 - 0.02, 0.06, h - 0.04, d / 2 - FRIDGE_DOOR - 0.001, d / 2 - FRIDGE_DOOR, C.glass, C.glass);
+    return;
+  }
   b.box(-w / 2, w / 2, 0, h, -d / 2, d / 2, C.white, C.whiteTop, EDGE_FURN);
   const split = h * 0.62;
   b.seg(-w / 2, split, d / 2, w / 2, split, d / 2, EDGE_FAINT);
@@ -854,6 +867,52 @@ export function pushAwning(buf: GeoBuffer, f: Pick<Furniture, "x" | "z" | "rotat
   }
   beam([-hw + 0.02, end[1], end[0]], [hw - 0.02, end[1], end[0]], 0.03, accent);
   if (reach > 0.05) valance(end[1], end[0]);
+}
+
+/**
+ * fork: the two doors of a fridge-freezer, one above the other and hinged on the same side (+w/2, or -w/2 when
+ * mirrored): `top` the fridge, `bottom` the freezer, each 0 (shut) … 1 (open, about 105°).
+ */
+export function pushFridgeStackDoors(buf: GeoBuffer, f: Pick<Furniture, "x" | "z" | "rotation" | "w" | "d" | "h" | "mirror">, base: number, top: number, bottom: number): void {
+  const p0 = buf.p.length;
+  const a = f.rotation * DEG;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  const mx = f.mirror ? -1 : 1;
+  const tf = (lx: number, lz: number): [number, number] => [f.x + mx * lx * c - lz * s, f.z + mx * lx * s + lz * c];
+  const accent = new Color(C.accent);
+  const red = new Color(0.75, 0.1, 0.14);
+  const dw = f.w - 0.006;
+  const split = base + f.h * FRIDGE_SPLIT;
+  const door = (ya: number, yb: number, open: number, handleUp: boolean) => {
+    const angle = open * 1.83;
+    const front = new Color(C.white).lerp(red, open);
+    const side = new Color(C.body).lerp(red, open * 0.8);
+    const ca = Math.cos(angle);
+    const sa = Math.sin(angle);
+    // u from the hinge (front corner at +w/2) along the door, v through it (0 = front face, negative behind it)
+    const at = (u: number, v: number): [number, number] => tf(f.w / 2 - u * ca + v * sa, f.d / 2 + u * sa + v * ca);
+    const quad = (p: [number, number][], y0: number, y1: number, col: Color) => {
+      buf.tri([p[0][0], y0, p[0][1]], [p[1][0], y0, p[1][1]], [p[2][0], y1, p[2][1]], col);
+      buf.tri([p[0][0], y0, p[0][1]], [p[2][0], y1, p[2][1]], [p[3][0], y1, p[3][1]], col);
+    };
+    const box = (u0: number, u1: number, y0: number, y1: number, v0: number, v1: number, col: Color, face = col) => {
+      const q = [at(u0, v1), at(u1, v1), at(u1, v0), at(u0, v0)];
+      quad([q[1], q[0], q[0], q[1]], y0, y1, face);
+      quad([q[3], q[2], q[2], q[3]], y0, y1, col);
+      quad([q[0], q[3], q[3], q[0]], y0, y1, col);
+      quad([q[2], q[1], q[1], q[2]], y0, y1, col);
+      quad([q[3], q[2], q[1], q[0]], y1, y1, col);
+      quad([q[0], q[1], q[2], q[3]], y0, y0, col);
+    };
+    box(0, dw, ya, yb, -FRIDGE_DOOR, 0, side, front);
+    // a long handle at the free edge, near the split
+    const hy0 = handleUp ? ya + 0.06 : yb - 0.36;
+    box(dw - 0.05, dw - 0.03, hy0, hy0 + 0.3, 0.005, 0.025, accent);
+  };
+  door(split + 0.004, base + f.h - 0.004, top, true);
+  door(base + 0.04, split - 0.004, bottom, false);
+  if (f.mirror) flipWinding(buf, p0);
 }
 
 export function pushFridgeDoors(buf: GeoBuffer, f: Pick<Furniture, "x" | "z" | "rotation" | "w" | "d" | "h" | "mirror">, base: number, left: number, right: number): void {
@@ -1724,7 +1783,7 @@ function buildModel(buf: GeoBuffer, lines: LineBuffer, shadow: GeoBuffer, f: Fur
       kitchen(b, w, d, h);
       break;
     case "fridge":
-      fridge(b, w, d, h);
+      fridge(b, w, d, h, fridgeLive(f));
       break;
     case "fridge_smart":
       fridgeSmart(b, w, d, h);

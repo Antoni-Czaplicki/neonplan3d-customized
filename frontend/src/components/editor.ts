@@ -11906,6 +11906,9 @@ export class Fp3dEditor extends LitElement {
                 ? html`<label class="fp3d-check fp3d-wide" title=${this.t("door_shut_hint")}
                     ><input type="checkbox" .checked=${!!o.shut} ?disabled=${!admin} @change=${(ev: Event) => this.updateOpening({ shut: (ev.target as HTMLInputElement).checked })} />
                     ${this.t("door_shut")}</label
+                  ><label class="fp3d-check fp3d-wide" title=${this.t("door_leaf_far_hint")}
+                    ><input type="checkbox" .checked=${!!o.leaf_far} ?disabled=${!admin} @change=${(ev: Event) => this.updateOpening({ leaf_far: (ev.target as HTMLInputElement).checked })} />
+                    ${this.t("door_leaf_far")}</label
                   >
                   <label class="fp3d-field" title=${this.t("door_angle_hint")}
                     >${this.t("door_angle")}
@@ -12952,6 +12955,7 @@ export class Fp3dEditor extends LitElement {
         : nothing}
       ${fridge
         ? html`${f.type === "fridge" ? this.entitySelect(this.t("hh_fridge_door"), f.door_left ?? null, undefined, doors, (v) => this.updateFurniture({ door_left: ref(v) })) : nothing}
+            ${f.type === "fridge" ? this.entitySelect(this.t("hh_freezer_door"), f.door_right ?? null, undefined, doors, (v) => this.updateFurniture({ door_right: ref(v) })) : nothing}
             ${this.num(this.t("hh_door_alarm"), f.door_alarm ?? 2, (v) => this.updateFurniture({ door_alarm: Math.max(0.5, Math.min(120, v)) }), 0.5)}`
         : nothing}
       ${electric
