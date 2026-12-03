@@ -1,0 +1,455 @@
+{
+ "format": "fp3dpack",
+ "version": 1,
+ "id": "antek.bath",
+ "name": "Antek's bathroom",
+ "publisher": "Antek",
+ "release": 1,
+ "description": "Bathroom pieces of one flat: a wall-hung WC on its ledge, a vanity, a round mirror, a towel ladder.",
+ "items": [
+  {
+   "id": "wc_ledge",
+   "name": {
+    "en": "Wall-hung WC on a ledge",
+    "de": "Wand-WC mit Vorwand",
+    "pl": "WC podwieszane na stelażu"
+   },
+   "size": [
+    0.85,
+    0.55,
+    1.1
+   ],
+   "group": "bath",
+   "room": [
+    "bath"
+   ],
+   "tags": [
+    "wc",
+    "toilet",
+    "toaleta",
+    "stelaż"
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.32,
+     "w": 1,
+     "d": 0.36,
+     "y": 0,
+     "h": 1,
+     "color": "white",
+     "edges": true
+    },
+    {
+     "shape": "box",
+     "x": 0.15,
+     "z": -0.135,
+     "w": 0.26,
+     "d": 0.02,
+     "y": 0.62,
+     "h": 0.14,
+     "color": "metal",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.15,
+     "z": 0.0,
+     "w": 0.4,
+     "d": 0.3,
+     "y": 0.27,
+     "h": 0.1,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "cyl",
+     "x": 0.15,
+     "z": 0.22,
+     "w": 0.44,
+     "d": 0.4,
+     "y": 0.25,
+     "h": 0.12,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "cyl",
+     "x": 0.15,
+     "z": 0.22,
+     "w": 0.42,
+     "d": 0.38,
+     "y": 0.37,
+     "h": 0.02,
+     "color": "metal"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": -0.32,
+     "w": 1,
+     "d": 0.36,
+     "fill": true
+    },
+    {
+     "shape": "circle",
+     "x": 0.15,
+     "z": 0.22,
+     "r": 0.22
+    }
+   ]
+  },
+  {
+   "id": "vanity",
+   "name": {
+    "en": "Vanity unit with basin",
+    "de": "Waschtisch mit Unterschrank",
+    "pl": "Umywalka z szafką"
+   },
+   "size": [
+    0.6,
+    0.46,
+    0.85
+   ],
+   "group": "bath",
+   "room": [
+    "bath"
+   ],
+   "tags": [
+    "sink",
+    "basin",
+    "umywalka",
+    "vanity"
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.02,
+     "w": 1,
+     "d": 0.96,
+     "y": 0.06,
+     "h": 0.86,
+     "color": "white",
+     "edges": true
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.49,
+     "w": 0.6,
+     "d": 0.02,
+     "y": 0.66,
+     "h": 0.02,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.49,
+     "w": 0.6,
+     "d": 0.02,
+     "y": 0.32,
+     "h": 0.02,
+     "color": "metal"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.465,
+     "w": 0.96,
+     "d": 0.01,
+     "y": 0.48,
+     "h": 0.01,
+     "color": "body"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0,
+     "w": 1,
+     "d": 1,
+     "y": 0.92,
+     "h": 0.08,
+     "color": "white",
+     "edges": true
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.06,
+     "w": 0.7,
+     "d": 0.6,
+     "y": 0.97,
+     "h": 0.032,
+     "color": "metal"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": -0.38,
+     "w": 0.06,
+     "d": 0.08,
+     "y": 1.0,
+     "h": 0.15,
+     "color": "metal"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0,
+     "w": 1,
+     "d": 1
+    },
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0.06,
+     "w": 0.7,
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "mirror_round",
+   "name": {
+    "en": "Round mirror",
+    "de": "Runder Spiegel",
+    "pl": "Lustro okrągłe"
+   },
+   "size": [
+    0.6,
+    0.04,
+    0.6
+   ],
+   "mount": "wall",
+   "wall_y": 1.15,
+   "group": "bath",
+   "room": [
+    "bath",
+    "hall"
+   ],
+   "tags": [
+    "mirror",
+    "lustro"
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.2,
+     "w": 1,
+     "d": 0.6,
+     "y": 0,
+     "h": 1,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": 0.2,
+     "w": 0.84,
+     "d": 0.4,
+     "y": 0.08,
+     "h": 0.84,
+     "color": "glass"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "line",
+     "x1": -0.5,
+     "z1": 0,
+     "x2": 0.5,
+     "z2": 0
+    }
+   ]
+  },
+  {
+   "id": "towel_ladder",
+   "name": {
+    "en": "Towel ladder radiator",
+    "de": "Handtuchheizkörper",
+    "pl": "Grzejnik drabinkowy"
+   },
+   "size": [
+    0.5,
+    0.06,
+    1.2
+   ],
+   "mount": "wall",
+   "wall_y": 0.2,
+   "group": "heating",
+   "room": [
+    "bath"
+   ],
+   "tags": [
+    "radiator",
+    "towel",
+    "grzejnik",
+    "drabinka"
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "x": -0.46,
+     "z": 0,
+     "w": 0.07,
+     "d": 0.7,
+     "y": 0,
+     "h": 1,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0.46,
+     "z": 0,
+     "w": 0.07,
+     "d": 0.7,
+     "y": 0,
+     "h": 1,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.04,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.121,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.202,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.283,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.364,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.445,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.526,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.607,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.688,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.769,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.85,
+     "h": 0.022,
+     "color": "white"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": 0.1,
+     "w": 0.9,
+     "d": 0.4,
+     "y": 0.931,
+     "h": 0.022,
+     "color": "white"
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "rect",
+     "x": 0,
+     "z": 0,
+     "w": 1,
+     "d": 1
+    }
+   ]
+  }
+ ]
+}
