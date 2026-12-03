@@ -2563,6 +2563,197 @@
      "d": 0.42
     }
    ]
+  },
+  {
+   "id": "wall_bulb",
+   "name": {
+    "en": "Wall lamp, globe on an oval base",
+    "de": "Wandleuchte, Kugel auf ovalem Sockel",
+    "pl": "Kinkiet kula na owalnej podstawie"
+   },
+   "size": [
+    0.16,
+    0.2,
+    0.18
+   ],
+   "mount": "wall",
+   "wall_y": 2.0,
+   "light": "wall",
+   "group": "lamp",
+   "room": [
+    "bath",
+    "hall",
+    "living"
+   ],
+   "tags": [
+    "lamp",
+    "wall",
+    "kinkiet",
+    "bulb"
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.475,
+     "w": 0.6875,
+     "d": 0.05,
+     "y": 0,
+     "h": 0.6111,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.475,
+     "w": 0.6875,
+     "d": 0.05,
+     "y": 0.3889,
+     "h": 0.6111,
+     "color": "white",
+     "edges": "faint"
+    },
+    {
+     "shape": "box",
+     "x": 0,
+     "z": -0.475,
+     "w": 0.6875,
+     "d": 0.05,
+     "y": 0.3056,
+     "h": 0.3889,
+     "color": "white"
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.38,
+     "w": 0.3125,
+     "d": 0.15,
+     "y": 0.3611,
+     "h": 0.2778,
+     "color": "white"
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.2833,
+     "w": 0.4295,
+     "d": 0.0853,
+     "y": 0.3091,
+     "h": 0.3818,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.2,
+     "w": 0.6988,
+     "d": 0.0853,
+     "y": 0.1894,
+     "h": 0.6211,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.1167,
+     "w": 0.8398,
+     "d": 0.0853,
+     "y": 0.1267,
+     "h": 0.7465,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": -0.0333,
+     "w": 0.9141,
+     "d": 0.0853,
+     "y": 0.0938,
+     "h": 0.8125,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": 0.05,
+     "w": 0.9375,
+     "d": 0.0853,
+     "y": 0.0833,
+     "h": 0.8333,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": 0.1333,
+     "w": 0.9141,
+     "d": 0.0853,
+     "y": 0.0938,
+     "h": 0.8125,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": 0.2167,
+     "w": 0.8398,
+     "d": 0.0853,
+     "y": 0.1267,
+     "h": 0.7465,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": 0.3,
+     "w": 0.6988,
+     "d": 0.0853,
+     "y": 0.1894,
+     "h": 0.6211,
+     "color": "#fff3d6",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "axis": "z",
+     "x": 0,
+     "z": 0.3833,
+     "w": 0.4295,
+     "d": 0.0853,
+     "y": 0.3091,
+     "h": 0.3818,
+     "color": "#fff3d6",
+     "glow": true
+    }
+   ],
+   "symbol": [
+    {
+     "shape": "circle",
+     "x": 0,
+     "z": 0.05,
+     "r": 0.45
+    }
+   ]
   }
  ]
 }
