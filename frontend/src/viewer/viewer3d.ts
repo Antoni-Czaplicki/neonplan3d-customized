@@ -6760,11 +6760,11 @@ function gpuNameOf(renderer: WebGLRenderer): string | null {
   }
 }
 
-/** Pattern atlas: 3 × 2 tiles of 1 m each (wood, oak, tiles / carpet, stone, concrete), faint cyan lines. */
+/** Pattern atlas: 4 × 2 tiles of 1 m each (wood, oak, tiles, herringbone / carpet, stone, concrete), faint cyan lines. */
 function makePatternTexture(): CanvasTexture {
   const T = 256;
   const canvas = document.createElement("canvas");
-  canvas.width = T * 3;
+  canvas.width = T * 4;
   canvas.height = T * 2;
   const ctx = canvas.getContext("2d")!;
   const line = (x0: number, y0: number, x1: number, y1: number, alpha: number) => {
@@ -6807,6 +6807,16 @@ function makePatternTexture(): CanvasTexture {
       const p = (i * T) / 4 + 0.75;
       line(ox + p, oy, ox + p, oy + T, 0.1);
       line(ox, oy + p, ox + T, oy + p, 0.1);
+    }
+  });
+  // fork: herringbone parquet: zigzag strips 0.25 m wide of 45° blocks about 9 cm wide
+  tile(3, 0, (ox, oy) => {
+    const c = T / 4;
+    for (let k = 0; k < 4; k++) {
+      const x0 = ox + k * c;
+      line(x0 + 0.75, oy, x0 + 0.75, oy + T, 0.08);
+      const dir = k % 2 ? -1 : 1;
+      for (let y = -c; y <= T + c; y += T / 8) line(x0, oy + y, x0 + c, oy + y + dir * c, 0.07);
     }
   });
   // carpet: plain (also used for slab sides)
@@ -6858,9 +6868,9 @@ function patternMaterial(texture: CanvasTexture, theme: ThemeUniform): MeshBasic
         "#include <map_fragment>",
         `#ifdef USE_MAP
         vec2 fp3dCell = fract(vMapUv);
-        vec2 fp3dUv = (vFp3dTile + 0.004 + fp3dCell * 0.992) / vec2(3.0, 2.0);
+        vec2 fp3dUv = (vFp3dTile + 0.004 + fp3dCell * 0.992) / vec2(4.0, 2.0);
         // gradients of the unwrapped coordinates avoid mip seams at the tile borders
-        vec4 sampledDiffuseColor = textureGrad(map, fp3dUv, dFdx(vMapUv) / vec2(3.0, 2.0), dFdy(vMapUv) / vec2(3.0, 2.0));
+        vec4 sampledDiffuseColor = textureGrad(map, fp3dUv, dFdx(vMapUv) / vec2(4.0, 2.0), dFdy(vMapUv) / vec2(4.0, 2.0));
         diffuseColor *= sampledDiffuseColor;
       #endif
       // zoom style "only the room": the neon pattern fades where the room turns into natural materials

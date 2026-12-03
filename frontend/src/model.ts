@@ -1413,7 +1413,7 @@ export const DEFAULT_ENERGY: EnergySettings = {
   tariff: null,
 };
 
-export const FLOOR_MATERIALS = ["wood", "oak", "tiles", "carpet", "stone", "concrete"] as const;
+export const FLOOR_MATERIALS = ["wood", "oak", "herringbone", "tiles", "carpet", "stone", "concrete"] as const;
 
 export const DEFAULT_ROOF: RoofSettings = { type: "none", pitch: 35, overhang: 0.4 };
 

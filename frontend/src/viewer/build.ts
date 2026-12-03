@@ -46,7 +46,8 @@ export const FLOOR_LOOK: Record<string, { color: number; tile: [number, number] 
   carpet: { color: 0x10152b, tile: [0, 1] },
   stone: { color: 0x0f172b, tile: [1, 1] },
   concrete: { color: 0x111827, tile: [2, 1] },
-}, { wood: { color: 0xb3885f, tile: [0, 0] }, oak: { color: 0xc9a47c, tile: [1, 0] }, tiles: { color: 0xdedbd5, tile: [2, 0] }, carpet: { color: 0xb8b2aa, tile: [0, 1] }, stone: { color: 0xcdc7be, tile: [1, 1] }, concrete: { color: 0xbabcbe, tile: [2, 1] } });
+  herringbone: { color: 0x121a2d, tile: [3, 0] },
+}, { herringbone: { color: 0xbf9566, tile: [3, 0] }, wood: { color: 0xb3885f, tile: [0, 0] }, oak: { color: 0xc9a47c, tile: [1, 0] }, tiles: { color: 0xdedbd5, tile: [2, 0] }, carpet: { color: 0xb8b2aa, tile: [0, 1] }, stone: { color: 0xcdc7be, tile: [1, 1] }, concrete: { color: 0xbabcbe, tile: [2, 1] } });
 
 /** Opening resolved onto its wall, as needed for frames, sashes and blinds. */
 export interface OpeningInfo {
