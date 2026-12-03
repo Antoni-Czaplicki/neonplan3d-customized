@@ -4,7 +4,7 @@
  "id": "antek.flat",
  "name": "Antek's flat",
  "publisher": "Antek",
- "release": 9,
+ "release": 10,
  "description": "Furniture of one flat: a standing desk that rises with its cover, what stands on it, a tall gaming chair.",
  "items": [
   {
@@ -1088,35 +1088,59 @@
      "color": "metal"
     },
     {
-     "shape": "loft",
+     "shape": "cyl",
      "x": 0,
      "z": 0,
-     "w": 0.2,
-     "d": 0.2,
+     "w": 0.35,
+     "d": 0.35,
      "y": 0.89,
-     "h": 0.04,
+     "h": 0.022,
      "color": "#ffe6c0",
-     "tx": 0,
-     "tz": 0,
-     "tw": 0.45,
-     "td": 0.45,
      "glow": true
     },
     {
-     "shape": "loft",
+     "shape": "cyl",
      "x": 0,
      "z": 0,
-     "w": 0.45,
-     "d": 0.45,
-     "y": 0.93,
-     "h": 0.07,
+     "w": 0.5125,
+     "d": 0.5125,
+     "y": 0.912,
+     "h": 0.022,
      "color": "#ffe6c0",
-     "tx": 0,
-     "tz": 0,
-     "tw": 1.0,
-     "td": 1.0,
-     "glow": true,
-     "edges": "faint"
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.675,
+     "d": 0.675,
+     "y": 0.934,
+     "h": 0.022,
+     "color": "#ffe6c0",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.8375,
+     "d": 0.8375,
+     "y": 0.956,
+     "h": 0.022,
+     "color": "#ffe6c0",
+     "glow": true
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 1.0,
+     "d": 1.0,
+     "y": 0.978,
+     "h": 0.022,
+     "color": "#ffe6c0",
+     "glow": true
     }
    ],
    "symbol": [
@@ -1188,28 +1212,53 @@
      "color": "white"
     },
     {
-     "shape": "loft",
+     "shape": "cyl",
      "x": 0,
      "z": 0,
-     "w": 0.35,
-     "d": 0.17,
+     "w": 0.3429,
+     "d": 0.16,
      "y": 0.935,
-     "h": 0.065,
-     "color": "white",
-     "tx": 0,
-     "tz": 0,
-     "tw": 0.9,
-     "td": 0.42,
-     "edges": "faint"
+     "h": 0.0162,
+     "color": "white"
     },
     {
      "shape": "cyl",
      "x": 0,
      "z": 0,
-     "w": 0.75,
-     "d": 0.35,
-     "y": 0.995,
-     "h": 0.005,
+     "w": 0.5143,
+     "d": 0.24,
+     "y": 0.9513,
+     "h": 0.0162,
+     "color": "white"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.6857,
+     "d": 0.32,
+     "y": 0.9675,
+     "h": 0.0162,
+     "color": "white"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.8571,
+     "d": 0.4,
+     "y": 0.9838,
+     "h": 0.0162,
+     "color": "white"
+    },
+    {
+     "shape": "cyl",
+     "x": 0,
+     "z": 0,
+     "w": 0.7143,
+     "d": 0.3333,
+     "y": 0.996,
+     "h": 0.004,
      "color": "#ffe6c0",
      "glow": true
     }
@@ -1592,7 +1641,7 @@
      "w": 1,
      "d": 1,
      "y": 0,
-     "h": 0.9,
+     "h": 0.95,
      "color": "white",
      "edges": "faint"
     },
@@ -1600,30 +1649,21 @@
      "shape": "cyl",
      "x": 0,
      "z": 0,
-     "w": 0.97,
-     "d": 0.97,
-     "y": 0.9,
-     "h": 0.09,
-     "color": "metal"
+     "w": 0.96,
+     "d": 0.96,
+     "y": 0.95,
+     "h": 0.05,
+     "color": "metal",
+     "edges": "faint"
     },
     {
      "shape": "cyl",
      "x": 0,
-     "z": 0,
-     "w": 0.8,
-     "d": 0.8,
-     "y": 0.99,
-     "h": 0.01,
-     "color": "dark"
-    },
-    {
-     "shape": "cyl",
-     "x": 0,
-     "z": 0,
-     "w": 0.86,
-     "d": 0.86,
-     "y": 0.985,
-     "h": 0.012,
+     "z": 0.18,
+     "w": 0.3,
+     "d": 0.3,
+     "y": 0.999,
+     "h": 0.004,
      "color": "accent",
      "glow": true,
      "bind": {
